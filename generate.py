@@ -18,6 +18,7 @@ import shutil
 import statistics
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
@@ -32,7 +33,7 @@ SITE = f"https://{DOMAIN}"
 NAME_A, NAME_B = "FullGrown", "Mix"        # logo, second part in accent color
 SITE_NAME = NAME_A + NAME_B
 EMAIL = f"info@{DOMAIN}"
-CSS_V = "2"
+CSS_V = "3"
 
 # --- Services (empty = left out of the pages) ------------------------------
 API_URL = os.environ.get("API_URL", "https://api.fullgrownmix.com")
@@ -76,6 +77,7 @@ for _b in BREEDS.values():
     if _b.get("max_only"):
         for _s in "fm":
             _b[_s] = [_b[_s][1] * 0.7, _b[_s][1]]
+PHOTOS = load("photos.yaml")   # fetched by scripts/get_photos.py
 DOGS = json.loads((DATA / "dogs.json").read_text(encoding="utf-8"))
 
 
@@ -506,6 +508,21 @@ def months(v):
     return f"{v:.0f}"
 
 
+def mix_photo(m):
+    """The photo with the credit its licence asks for."""
+    p = PHOTOS.get(m["slug"])
+    if not p:
+        return ""
+    src = "https://commons.wikimedia.org/wiki/File:" + quote(p["file"].replace(" ", "_"))
+    lic = esc(p["license"])
+    if p["license"].startswith("CC BY"):
+        kind, version = p["license"][3:].rsplit(" ", 1)
+        lic = f'<a href="https://creativecommons.org/licenses/{kind.lower()}/{version}/" rel="noopener license">{lic}</a>'
+    note = f', {esc(p["note"])}' if p.get("note") else ""
+    return (f'<figure class="photo"><img src="/photos/{m["slug"]}.webp" alt="{esc(m["name"])}{note}" width="640" height="640">'
+            f'<figcaption>{esc(m["name"])}{note}. Photo: <a href="{esc(src)}" rel="noopener">{esc(p["by"])}</a>, {lic}, cropped.</figcaption></figure>')
+
+
 def build_mix(m):
     name, plural = m["name"], m["plural"]
     sizes = charted(m)
@@ -560,7 +577,7 @@ def build_mix(m):
     gen = ('<p>Labels such as F1 and F1B tell you how much Poodle is in the mix, not how big the dog gets. '
            '<a href="/f1-vs-f1b/">See what the generations mean</a>.</p>') if poodle else ""
     body = f"""{c}<h1>Full Grown {esc(name)}: Size and Weight by Age</h1>
-<p class="answer">{bits} {esc(when)}</p>{aka}
+<div class="intro"><div><p class="answer">{bits} {esc(when)}</p>{aka}</div>{mix_photo(m)}</div>
 <div class="facts">{tiles}</div>
 {calculator(m)}
 <h2>{esc(name)} weight chart by age</h2>
@@ -837,7 +854,7 @@ def build_static_pages():
 <li><strong>Not veterinary advice.</strong> The site gives general information. Your vet knows your dog.</li>
 <li><strong>Estimates.</strong> Weight charts and calculators show what is typical. Your dog can end up smaller or larger, and we do not promise any result.</li>
 <li><strong>Buying a puppy.</strong> Do not choose a puppy only because of an estimate on this site. See the parents and their health tests.</li>
-<li><strong>Reuse.</strong> You may quote our figures with a link. Growth shares are based on a dataset under <a href="{CC_BY}" rel="noopener license">CC BY 4.0</a>.</li>
+<li><strong>Reuse.</strong> You may quote our figures with a link. Growth shares are based on a dataset under <a href="{CC_BY}" rel="noopener license">CC BY 4.0</a>. Dog photos are not ours: each has its own license, named under the photo.</li>
 <li><strong>No warranty.</strong> The site is provided as is. To the extent the law allows, we accept no liability for loss that comes from using it.</li></ul>
 <p>Questions: {email_link()}.</p></div>""", [cld])
     PAGES["/404.html"] = (
@@ -898,6 +915,9 @@ def check():
     listed = re.findall(r'"([a-z-]+)"', re.search(r"const MIXES = \[(.*?)\]", worker, re.S).group(1))
     if sorted(listed) != sorted(m["slug"] for m in MIXES):
         errors.append("mix list in worker/src/index.js differs from data/mixes.yaml")
+    for slug in PHOTOS:
+        if slug not in {m["slug"] for m in MIXES} or not (STATIC / "photos" / f"{slug}.webp").exists():
+            errors.append(f"photo {slug}: no such mix, or run scripts/get_photos.py")
     for m in MIXES:   # a number the switch would miss would show pounds among kilos
         for key in ("size_text", "coat", "temper", "ask"):
             rest = re.sub(r"\d+[ -](?:to \d+ )?minutes?|F1B?", "", MEASURE.sub("", m[key]))
