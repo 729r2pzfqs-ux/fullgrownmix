@@ -4,8 +4,8 @@
     python3 generate.py
 
 Name, domain and service ids live in the block below and nowhere else.
-Set API_URL once the submission Worker (worker/) is deployed; until then the
-owner form is not built and nothing links to it.
+API_URL is the submission Worker (worker/). With an empty API_URL the owner form
+is not built and nothing links to it.
 """
 import csv
 import datetime
@@ -34,9 +34,9 @@ EMAIL = f"info@{DOMAIN}"
 CSS_V = "1"
 
 # --- Services (empty = left out of the pages) ------------------------------
-API_URL = os.environ.get("API_URL", "")            # e.g. https://api.fullgrownmix.com
-EXPORT_URL = ""                                    # the same Worker on workers.dev, for the nightly build
-TURNSTILE_KEY = os.environ.get("TURNSTILE_KEY", "")  # public site key
+API_URL = os.environ.get("API_URL", "https://api.fullgrownmix.com")
+EXPORT_URL = "https://fullgrownmix-api.729r2pzfqs.workers.dev"  # the same Worker on workers.dev, for the nightly build
+TURNSTILE_KEY = os.environ.get("TURNSTILE_KEY", "0x4AAAAAAHDFdC3bzy_45Rch")  # public site key
 GA_ID = "G-53Z0E0TVDZ"
 AHREFS_KEY = "+vcXXTO2sVbLhFrTiunmBg"   # Ahrefs Web Analytics (cookieless)
 ADSENSE_PUB = ""
