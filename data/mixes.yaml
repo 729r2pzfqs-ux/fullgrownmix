@@ -1,0 +1,260 @@
+# One entry per breed pair. Every size, lifespan and health line comes from the
+# sources listed on the entry. "chart: false" = the source gives no lower limit.
+mixes:
+  - slug: cavapoo
+    name: Cavapoo
+    plural: Cavapoos
+    aka: [Cavoodle, Cavadoodle]
+    desc: "A full grown Cavapoo weighs 8 to 25 pounds and stands 9 to 14 inches tall. See the weight chart by age and work out your own puppy's adult size."
+    parents: [cavalier, poodlemini, poodletoy]
+    pair: "Cavalier King Charles Spaniel × Poodle"
+    sizes:
+      - {label: Cavapoo, lb: [8, 25], inches: "9 to 14 in"}
+    life: "12 to 15 years"
+    size_text: >-
+      The wide range comes almost entirely from the Poodle side. A Toy Poodle parent weighs 4 to 6 pounds and a
+      Miniature Poodle 10 to 15 pounds, while the Cavalier parent is 13 to 18 pounds. Ask the breeder for the
+      weights of both parents. They tell you more than the word "toy" or "mini" in an advert.
+    coat: >-
+      Usually curly or wavy and low shedding. Brush about three times a week and book a groomer roughly every six
+      weeks, because the coat mats close to the skin first, where you cannot see it.
+    temper: >-
+      Friendly and very attached to people. Many Cavapoos struggle with being left alone, so practise short
+      absences from the first weeks.
+    health: [Hip dysplasia, Luxating patella (loose kneecap), Eye disease, "Mitral valve disease, inherited from the Cavalier side", "Syringomyelia, which is uncommon but serious", Dental disease, Allergies]
+    ask: Ask for heart screening results on the Cavalier parent and an eye test on both parents.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/cavapoo"]
+
+  - slug: bernedoodle
+    name: Bernedoodle
+    plural: Bernedoodles
+    aka: [Mini Bernedoodle, Bernese Mountain Dog Poodle mix]
+    desc: "Full grown Bernedoodles weigh 61 to 100 pounds, and Mini Bernedoodles 20 to 45. See both weight charts by age and estimate your puppy's adult size."
+    parents: [bernese, poodlestd, poodlemini]
+    pair: "Bernese Mountain Dog × Poodle"
+    sizes:
+      - {label: Standard Bernedoodle, lb: [61, 100], inches: "up to 29 in"}
+      - {label: Mini Bernedoodle, lb: [20, 45], inches: "up to 22 in"}
+      - {label: Toy Bernedoodle, text: "under 20 lb", inches: "12 to 17 in", chart: false}
+    life: "12 to 15 years (standard), 14 to 16 years (mini)"
+    size_text: >-
+      Standard Bernedoodles have a Standard Poodle parent, and minis have a Miniature Poodle parent. The gap between
+      the two parents of a mini is huge: a Bernese weighs 70 to 115 pounds and a Miniature Poodle 10 to 15. A
+      litter can therefore be uneven, so leave some room for a "mini" that grows past 45 pounds when you choose a
+      crate or a car.
+    coat: >-
+      Wavy or curly, and low shedding in most dogs, though a straighter coat takes more after the Bernese and sheds
+      more. Black, white and rust is the classic pattern.
+    temper: >-
+      Affectionate and playful, with a stubborn streak from the Bernese side. Plan on two or more walks a day.
+    health: [Hip and elbow dysplasia, Progressive retinal atrophy, Allergies, "Bloat, mainly in standard-size dogs"]
+    ask: Ask for hip and elbow results on both parents, and learn the signs of bloat before a standard comes home.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/bernedoodle"]
+
+  - slug: maltipoo
+    name: Maltipoo
+    plural: Maltipoos
+    aka: [Maltese Poodle mix, Maltepoo]
+    desc: "Most full grown Maltipoos weigh 5 to 20 pounds and stand 8 to 14 inches tall. Check the weight chart by age and estimate your puppy's adult weight."
+    parents: [maltese, poodletoy, poodlemini]
+    pair: "Maltese × Poodle"
+    sizes:
+      - {label: Maltipoo, lb: [5, 20], inches: "8 to 14 in"}
+    life: "12 to 16 years"
+    size_text: >-
+      A Maltese weighs under 7 pounds, so the Poodle parent decides where a Maltipoo lands. With a Toy Poodle parent
+      the puppy usually stays near the bottom of the range. With a Miniature Poodle parent it can reach the teens.
+      "Teacup" is a sales word, not a size class.
+    coat: >-
+      Soft, wavy or curly, and low shedding. It needs brushing every day and a groomer every four to six weeks.
+      White, cream, gold, brown, gray and black all occur.
+    temper: >-
+      Lively and close to its people. Barking and separation anxiety are the two habits to work on early.
+    health: [Luxating patella (loose kneecap), Dental disease, Legg-Calvé-Perthes disease of the hip, Epilepsy]
+    ask: Small jaws crowd teeth, so start tooth brushing in the first month and ask the vet to check the kneecaps.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/maltipoo"]
+
+  - slug: cockapoo
+    name: Cockapoo
+    plural: Cockapoos
+    aka: [Cockerpoo, Spoodle]
+    desc: "A full grown Cockapoo typically weighs 15 to 22 pounds and stands 10 to 18 inches tall. See the weight chart by age and check your puppy's progress."
+    parents: [cocker, cockeruk, poodlemini, poodletoy, poodlestd]
+    pair: "Cocker Spaniel × Poodle"
+    sizes:
+      - {label: Cockapoo, lb: [15, 22], inches: "10 to 18 in"}
+    life: "12 to 15 years"
+    size_text: >-
+      The typical figure assumes a Miniature Poodle parent. A Toy Poodle parent usually gives a dog under 12 pounds,
+      and a Standard Poodle parent one well over 20. The Cocker side matters too: English Cockers weigh 26 to 34
+      pounds, a little more than American Cockers at 20 to 30.
+    coat: >-
+      Wavy or curly with very little shedding. Cream, white, red and chocolate are common, and black is not unusual.
+      Plan a groomer every four to six weeks and check the floppy ears weekly, because they trap moisture.
+    temper: >-
+      Happy, eager to please and easy to train, with moderate energy. Some are prone to separation anxiety.
+    health: ["Cataracts, glaucoma and progressive retinal atrophy", Hip dysplasia, Obesity, Skin allergies and seborrheic dermatitis]
+    ask: Ask for eye test results on both parents. Weigh an adult Cockapoo every month, since extra weight creeps up on this mix.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/cockapoo"]
+
+  - slug: mini-goldendoodle
+    name: Mini Goldendoodle
+    plural: Mini Goldendoodles
+    aka: [Miniature Goldendoodle, Golden Retriever Miniature Poodle mix]
+    desc: "A full grown Mini Goldendoodle weighs 15 to 35 pounds and stands 12 to 20 inches tall. See the size chart by age and estimate your own puppy's size."
+    parents: [golden, poodlemini]
+    pair: "Golden Retriever × Miniature Poodle"
+    sizes:
+      - {label: Mini Goldendoodle, lb: [15, 35], inches: "12 to 20 in"}
+    life: "10 to 15 years"
+    size_text: >-
+      Sources disagree slightly: Chewy gives 15 to 35 pounds and Vetstreet 15 to 30. There is no kennel club standard
+      that settles it. A Golden Retriever weighs 55 to 75 pounds and a Miniature Poodle 10 to 15, so a first
+      generation puppy often lands near the top of the range or above it. The smallest minis usually have more
+      Miniature Poodle in the pedigree.
+    coat: >-
+      Wavy or curly with little shedding. Golden, cream, apricot, red, chocolate and black all occur. Brush a few
+      times a week at least and book a groomer every four to eight weeks.
+    temper: >-
+      Friendly, gentle and quick to learn. Needs roughly 30 to 60 minutes of exercise a day and does not cope well
+      with long days alone.
+    health: [Hip dysplasia, "Subvalvular aortic stenosis, a heart defect", "Glaucoma, cataracts and progressive retinal atrophy", "Dental disease, especially in minis", Bloat]
+    ask: Ask for hip, heart and eye results on the Golden parent, and hip and eye results on the Poodle.
+    sources:
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/goldendoodle"]
+      - [Vetstreet, "https://www.vetstreet.com/dogs/goldendoodle"]
+      - [PetMD, "https://www.petmd.com/dog/breeds/goldendoodle"]
+
+  - slug: aussiedoodle
+    name: Aussiedoodle
+    plural: Aussiedoodles
+    aka: [Aussiepoo, Mini Aussiedoodle]
+    desc: "Full grown Aussiedoodles weigh 40 to 70 pounds, and Mini Aussiedoodles 15 to 40. See both size charts by age and estimate your puppy's adult weight."
+    parents: [aussie, poodlestd, poodlemini]
+    pair: "Australian Shepherd × Poodle"
+    sizes:
+      - {label: Standard Aussiedoodle, lb: [40, 70], inches: "15 to 23 in"}
+      - {label: Mini Aussiedoodle, lb: [15, 40], inches: "10 to 14 in"}
+    life: "10 to 15 years"
+    size_text: >-
+      A mini has a Miniature Poodle parent. Sources differ on where minis stop: PetMD says up to 30 pounds and Chewy
+      up to 40. If a small dog matters to you, look at the grown dogs from the same parents' earlier litters.
+      Australian Shepherds weigh 40 to 65 pounds, so size can come through strongly.
+    coat: >-
+      Anything from loose waves to tight curls, in colors from solid black to blue merle. Australian Shepherds shed,
+      so no Aussiedoodle is guaranteed to be low shedding.
+    temper: >-
+      Very bright and very busy. Expect at least an hour of exercise and brain work a day, and a herding instinct
+      that makes a leash or a fence necessary.
+    health: [Hip and elbow dysplasia, "Hypothyroidism (underactive thyroid)", "Sebaceous adenitis, a skin condition", Bloat]
+    ask: Never buy a puppy from two merle parents. Ask what color both parents are and for their hip results.
+    sources:
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/aussiedoodle"]
+      - [PetMD, "https://www.petmd.com/dog/breeds/aussiedoodle"]
+
+  - slug: pomsky
+    name: Pomsky
+    plural: Pomskies
+    aka: [Pomeranian Husky mix]
+    desc: "Full grown Pomskies weigh 12 to 35 pounds depending on their size type. See weight charts by age for mini and standard dogs and estimate your puppy."
+    parents: [pomeranian, husky]
+    pair: "Pomeranian × Siberian Husky"
+    sizes:
+      - {label: Standard Pomsky, lb: [20, 35], inches: "12 to 18 in"}
+      - {label: Mini Pomsky, lb: [12, 20], inches: "up to 14 in"}
+      - {label: Toy Pomsky, text: "up to 15 lb", inches: "under 10 in", chart: false}
+    life: "12 to 15 years"
+    size_text: >-
+      No other popular mix joins parents this far apart: a Pomeranian weighs 3 to 7 pounds and a Husky 35 to 60. The
+      American Pomsky Kennel Club says most Husky and Pomeranian crosses weigh 16 to 24 pounds. Littermates can
+      differ a lot, so a puppy's own weight is a better guide than the label it was sold under.
+    coat: >-
+      A double coat that sheds a little every day and heavily in spring and fall. Brush two or three times a week
+      with an undercoat rake or slicker brush. Do not shave it unless a vet tells you to.
+    temper: >-
+      Smart, energetic and talkative. Needs daily exercise, early training and slow introductions to cats and small
+      pets.
+    health: [Luxating patella (loose kneecap), Allergies, Hip dysplasia, "Hydrocephalus, dental and heart disease in very small dogs"]
+    ask: Be careful with "teacup" Pomskies. Very small dogs of this mix carry more health risks.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/pomsky"]
+
+  - slug: chiweenie
+    name: Chiweenie
+    plural: Chiweenies
+    aka: [Chihuahua Dachshund mix, Choxie]
+    desc: "A full grown Chiweenie weighs 5 to 15 pounds and stands 5 to 9 inches tall. See the weight chart by age and find out how big your own puppy will get."
+    parents: [chihuahua, dachsmini, dachs]
+    pair: "Chihuahua × Dachshund"
+    sizes:
+      - {label: Chiweenie, lb: [5, 15], inches: "5 to 9 in"}
+    life: "12 to 16 years"
+    size_text: >-
+      With a Miniature Dachshund parent, which weighs up to 11 pounds, the puppy usually stays small. A Standard Dachshund weighs 16
+      to 32 pounds and pushes the puppy towards the top of the range. The long back is part of the package either way,
+      so a pound or two of extra weight matters more here than in most small dogs.
+    coat: >-
+      Short and smooth, or a little longer with feathering on the ears, legs and tail. Brush short coats once or
+      twice a week and longer coats most days.
+    temper: >-
+      Bold, funny and devoted to one or two people. Often vocal and wary of strangers, so early socializing pays off.
+    health: ["Intervertebral disc disease, from the long Dachshund back", Luxating patella (loose kneecap), Dental disease, Heart disease, "Glaucoma, cataracts and dry eye", Obesity]
+    ask: Use a ramp for the sofa and the car, and lift the dog with one hand under the chest and one under the hips.
+    sources:
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/chiweenie"]
+      - [Embrace Pet Insurance, "https://www.embracepetinsurance.com/dog-breeds/chiweenie-chihuahua-dachshund-mix"]
+
+  - slug: sheepadoodle
+    name: Sheepadoodle
+    plural: Sheepadoodles
+    aka: [Old English Sheepdog Poodle mix, Mini Sheepadoodle]
+    desc: "Full grown Sheepadoodles weigh 65 to 85 pounds, and Mini Sheepadoodles 25 to 45. Compare both weight charts by age and estimate your puppy's size."
+    parents: [oes, poodlestd, poodlemini]
+    pair: "Old English Sheepdog × Poodle"
+    sizes:
+      - {label: Standard Sheepadoodle, lb: [65, 85], inches: "16 to 22 in"}
+      - {label: Mini Sheepadoodle, lb: [25, 45], inches: "15 to 20 in"}
+    life: "12 to 15 years"
+    size_text: >-
+      Standards have a Standard Poodle parent and minis a Miniature Poodle parent. An Old English Sheepdog weighs 60
+      to 100 pounds, so even a mini is a medium-size dog. Minis are rarer, and later generations vary more in size
+      than first generation litters.
+    coat: >-
+      Thick, wavy or curly, most often black and white. Often low shedding, but that is not a promise. Brush several
+      times a week, or every day, and book a bath and trim about every two months.
+    temper: >-
+      Playful, people-minded and tireless. Can be vocal, and may try to herd running children.
+    health: [Hip dysplasia, "Eye disease, including cataracts and progressive retinal atrophy", "Bloat and gastric torsion"]
+    ask: Ask your vet whether a gastropexy during the spay or neuter makes sense. It can lower the risk of gastric torsion.
+    sources:
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/sheepadoodle"]
+      - [PetMD, "https://www.petmd.com/dog/breeds/sheepadoodle"]
+
+  - slug: german-shepherd-husky-mix
+    name: German Shepherd Husky Mix
+    short: Shepherd Husky mix
+    plural: German Shepherd Husky mixes
+    aka: [Gerberian Shepsky, Shepsky]
+    desc: "A full grown German Shepherd Husky mix (Gerberian Shepsky) weighs 40 to 60 pounds. See the weight chart by age and estimate your puppy's adult size."
+    parents: [gsd, husky]
+    pair: "German Shepherd × Siberian Husky"
+    sizes:
+      - {label: Gerberian Shepsky, lb: [40, 60], inches: "not given by our source"}
+    life: "10 to 14 years"
+    size_text: >-
+      The parents are closer in size than in any doodle: a Husky weighs 35 to 60 pounds and a German Shepherd 50 to
+      90. That makes puppies more predictable. A male with a big Shepherd parent can still end up above 60 pounds.
+    coat: >-
+      A thick double coat that sheds all year and in clumps in spring and fall. There is no low shedding version of
+      this mix.
+    temper: >-
+      Loyal, clever and high energy. Not a good match for first-time owners, because it needs a lot
+      of exercise and steady training.
+    health: [Hip and elbow dysplasia, "Degenerative myelopathy, a spinal cord disease", Eye disease]
+    ask: Ask for hip and elbow results on both parents and a DNA result for degenerative myelopathy on the Shepherd.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/gerberian-shepsky"]

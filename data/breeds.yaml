@@ -1,0 +1,46 @@
+# Typical adult weights in pounds, [female low, female high], [male low, male high].
+# Source: Association for Pet Obesity Prevention, Dog & Cat Breed Weight References,
+# https://www.petobesityprevention.org/ideal-weight-ranges (read 26 December 2026).
+# max_only: the source gives only an upper limit; the generator uses 70% of it as the low end.
+source: https://www.petobesityprevention.org/ideal-weight-ranges
+breeds:
+  - {id: aussie, name: Australian Shepherd, f: [40, 55], m: [50, 65]}
+  - {id: cattledog, name: Australian Cattle Dog, f: [35, 50], m: [35, 50]}
+  - {id: basset, name: Basset Hound, f: [40, 65], m: [40, 65]}
+  - {id: beagle, name: Beagle, f: [20, 30], m: [20, 30]}
+  - {id: bernese, name: Bernese Mountain Dog, f: [70, 95], m: [80, 115]}
+  - {id: bichon, name: Bichon Frise, f: [12, 18], m: [12, 18]}
+  - {id: bordercollie, name: Border Collie, f: [30, 55], m: [30, 55]}
+  - {id: boston, name: Boston Terrier, f: [12, 25], m: [12, 25]}
+  - {id: cavalier, name: Cavalier King Charles Spaniel, f: [13, 18], m: [13, 18]}
+  - {id: chihuahua, name: Chihuahua, f: [0, 6], m: [0, 6], max_only: true}
+  - {id: cocker, name: Cocker Spaniel (American), f: [20, 25], m: [25, 30]}
+  - {id: cockeruk, name: Cocker Spaniel (English), f: [26, 32], m: [28, 34]}
+  - {id: collie, name: Collie, f: [50, 65], m: [60, 75]}
+  - {id: corgi, name: Corgi (Pembroke Welsh), f: [0, 28], m: [0, 30], max_only: true}
+  - {id: dachsmini, name: Dachshund (Miniature), f: [0, 11], m: [0, 11], max_only: true}
+  - {id: dachs, name: Dachshund (Standard), f: [16, 32], m: [16, 32]}
+  - {id: doberman, name: Doberman Pinscher, f: [60, 90], m: [75, 100]}
+  - {id: frenchie, name: French Bulldog, f: [0, 28], m: [0, 28], max_only: true}
+  - {id: gsd, name: German Shepherd, f: [50, 70], m: [65, 90]}
+  - {id: golden, name: Golden Retriever, f: [55, 65], m: [65, 75]}
+  - {id: greatdane, name: Great Dane, f: [110, 140], m: [140, 175]}
+  - {id: havanese, name: Havanese, f: [7, 13], m: [7, 13]}
+  - {id: lab, name: Labrador Retriever, f: [55, 70], m: [65, 80]}
+  - {id: maltese, name: Maltese, f: [0, 7], m: [0, 7], max_only: true}
+  - {id: minschnauzer, name: Miniature Schnauzer, f: [11, 20], m: [11, 20]}
+  - {id: newfoundland, name: Newfoundland, f: [100, 120], m: [130, 150]}
+  - {id: oes, name: Old English Sheepdog, f: [60, 100], m: [60, 100]}
+  - {id: papillon, name: Papillon, f: [5, 10], m: [5, 10]}
+  - {id: pomeranian, name: Pomeranian, f: [3, 7], m: [3, 7]}
+  - {id: poodlemini, name: Poodle (Miniature), f: [10, 15], m: [10, 15]}
+  - {id: poodlestd, name: Poodle (Standard), f: [40, 50], m: [60, 70]}
+  - {id: poodletoy, name: Poodle (Toy), f: [4, 6], m: [4, 6]}
+  - {id: pug, name: Pug, f: [14, 18], m: [14, 18]}
+  - {id: rottweiler, name: Rottweiler, f: [80, 100], m: [95, 135]}
+  - {id: samoyed, name: Samoyed, f: [35, 50], m: [45, 65]}
+  - {id: sheltie, name: Shetland Sheepdog, f: [15, 25], m: [15, 25]}
+  - {id: shihtzu, name: Shih Tzu, f: [9, 16], m: [9, 16]}
+  - {id: husky, name: Siberian Husky, f: [35, 50], m: [45, 60]}
+  - {id: stbernard, name: Saint Bernard, f: [120, 140], m: [140, 180]}
+  - {id: wheaten, name: Soft Coated Wheaten Terrier, f: [30, 35], m: [35, 40]}
