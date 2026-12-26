@@ -1,0 +1,27 @@
+# One photo per mix from Wikimedia Commons. Run scripts/get_photos.py after a change.
+# file: page name on Commons. by, license: read from that page on 27 December 2026.
+# crop: centre of the square crop (x, y) and its side as a share of the shorter side.
+# note: extra words for the caption. width: size to fetch, 960 unless the file is smaller (then 500).
+# Leave a mix out if there is no correctly labelled photo with a free licence.
+cavapoo: {file: "Cavoodle Dog.jpg", by: Minisini, license: CC BY-SA 4.0, crop: [0.5, 0.28, 1]}
+bernedoodle: {file: "Bernedoodle de taille standard.jpg", by: Jadorelinformatique, license: CC BY-SA 4.0, crop: [0.5, 0.65, 1], note: standard size}
+maltipoo: {file: "Maltipoo dog (11995).jpg", by: Rhododendrites, license: CC BY-SA 4.0, crop: [0.5, 0.5, 1]}
+cockapoo: {file: "A cockapoo.jpg", by: Ellisn95, license: CC BY-SA 4.0, crop: [0.5, 0.42, 1]}
+mini-goldendoodle: {file: "64346893086 BACCA8AC-29EA-4E9D-B68A-0DA5CBBEACE5.fullsizerender.jpg", by: Nabreh14, license: CC BY-SA 4.0, crop: [0.5, 0.41, 1]}
+aussiedoodle: {file: "Thor, 2021 (51256377380).jpg", by: F. D. Richards, license: CC BY-SA 2.0, crop: [0.6, 0.5, 1]}
+pomsky: {file: "Pomsky dog .jpg", by: GJH-hoond, license: CC BY-SA 4.0, crop: [0.5, 0.55, 0.8]}
+chiweenie: {file: "Zoey the Chiweenie.jpg", by: Psu350, license: CC BY-SA 4.0, crop: [0.5, 0.5, 1]}
+sheepadoodle: {file: "Pebbles the Sheepadoodle.jpg", by: Hallereese, license: CC BY-SA 4.0, crop: [0.5, 0.47, 1], note: 5 months old}
+german-shepherd-husky-mix: {file: "German Shepherd Husky Mix (5489845275).jpg", by: Rennett Stowe, license: CC BY 2.0, crop: [0.5, 0.5, 1]}
+goldendoodle: {file: "Petite Standard Goldendoodle Cream.jpg", by: Sarahcg2021, license: CC BY 4.0, crop: [0.5, 0.48, 1], note: small standard size}
+labradoodle: {file: "Labradoodle-braun.jpg", by: Anton Porsche, license: CC BY 4.0, crop: [0.5, 0.37, 1]}
+morkie: {file: "Morkie maltese body.jpg", by: Cachang, license: CC BY 3.0, crop: [0.5, 0.5, 1]}
+shih-poo: {file: "Shih Poo Rubyblue2.jpg", by: CSTAUDT, license: Public domain, crop: [0.5, 0.55, 1], width: 500}
+pomchi: {file: "Pomchi1.jpg", by: formydog.info, license: CC BY-SA 4.0, crop: [0.5, 0.5, 1]}
+yorkipoo: {file: "22-1350-nixie.jpg", by: Reagle, license: CC BY 4.0, crop: [0.5, 0.5, 1]}
+schnoodle: {file: "Bonnie Schnoodle Piotrowski.jpg", by: Henryp013, license: CC BY-SA 4.0, crop: [0.5, 0.45, 1], note: 2 years old}
+puggle: {file: "Puggle.jpg", by: Carlosfelipefdez, license: CC BY-SA 4.0, crop: [0.5, 0.5, 1]}
+german-shepherd-lab-mix: {file: "German Sheprador.jpg", by: Joemy Alexander, license: CC BY-SA 4.0, crop: [0.5, 0.5, 1]}
+cavachon: {file: "Watson the Cavachon.JPG", by: Inkiw, license: Public domain, crop: [0.5, 0.55, 0.85]}
+shichon: {file: "Zuchon.jpg", by: Alexrstone, license: CC BY-SA 4.0, crop: [0.5, 0.5, 1], width: 500}
+whoodle: {file: "Whoodle.jpg", by: Pongo83, license: CC BY-SA 4.0, crop: [0.5, 0.45, 1]}
