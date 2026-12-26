@@ -79,6 +79,15 @@
     document.dispatchEvent(new CustomEvent("puppy", { detail: event }));
   }
   [kind, age, ageu, w, wu].forEach(function (el) { if (el) { el.addEventListener("input", run); el.addEventListener("change", run); } });
+  /* The site switch also sets the unit here and converts a weight already typed in. */
+  function site() {
+    var u = document.documentElement.getAttribute("data-unit") || "lb", v = parseFloat(w.value);
+    if (u === wu.value) return;
+    if (v > 0) w.value = Math.round((u === "kg" ? v * KG : v / KG) * 10) / 10;
+    wu.value = u;
+    run();
+  }
+  document.addEventListener("units", site);
   form.addEventListener("submit", function (e) { e.preventDefault(); });
-  window.addEventListener("load", run);
+  window.addEventListener("load", function () { site(); run(); });
 })();

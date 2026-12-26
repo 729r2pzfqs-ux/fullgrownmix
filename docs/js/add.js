@@ -27,7 +27,9 @@
     row.appendChild(input("Age", "Age"));
     row.appendChild(select("Age unit", [["w", "weeks"], ["m", "months"], ["y", "years"]]));
     row.appendChild(input("Weight", "Weight"));
-    row.appendChild(select("Weight unit", [["lb", "lb"], ["kg", "kg"]]));
+    var unit = select("Weight unit", [["lb", "lb"], ["kg", "kg"]]);
+    unit.value = document.documentElement.getAttribute("data-unit") || "lb";
+    row.appendChild(unit);
     rows.appendChild(row);
     more.hidden = rows.children.length >= 20;
   }
@@ -58,6 +60,11 @@
     form.scrollIntoView({ block: "center" });
   }
 
+  document.addEventListener("units", function () {   /* rows with a weight keep their unit */
+    Array.prototype.forEach.call(rows.children, function (r) {
+      if (!r.children[2].value) r.children[3].value = document.documentElement.getAttribute("data-unit");
+    });
+  });
   more.addEventListener("click", addRow);
   addRow();
   var want = new URLSearchParams(location.search).get("mix"), mix = document.getElementById("a-mix");

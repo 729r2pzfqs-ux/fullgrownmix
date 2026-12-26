@@ -7,8 +7,9 @@
   var a = document.getElementById("e-a"), b = document.getElementById("e-b");
   var big = document.getElementById("e-big"), txt = document.getElementById("e-txt"), link = document.getElementById("e-link");
   function avg(p, q) { return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; }
-  function n(v) { return v < 10 ? Math.round(v * 2) / 2 : Math.round(v); }
-  function rng(r) { return n(r[0]) + " to " + n(r[1]) + " lb"; }
+  function metric() { return document.documentElement.getAttribute("data-unit") === "kg"; }
+  function n(v) { if (metric()) v *= KG; return v < 10 ? Math.round(v * 2) / 2 : Math.round(v); }
+  function rng(r) { return n(r[0]) + " to " + n(r[1]) + (metric() ? " kg" : " lb"); }
   function mid(r) { return (r[0] + r[1]) / 2; }
   function at(c, share) {
     var f = D.f[c];
@@ -40,6 +41,7 @@
   }
   a.addEventListener("change", run);
   b.addEventListener("change", run);
+  document.addEventListener("units", run);
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   run();
 })();

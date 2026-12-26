@@ -2,7 +2,10 @@
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
-  function fmt(v) { return v < 10 ? String(Math.round(v * 10) / 10) : String(Math.round(v)); }
+  var KG = 0.45359237;
+  function metric() { return document.documentElement.getAttribute("data-unit") === "kg"; }
+  function unit() { return metric() ? " kg" : " lb"; }
+  function fmt(v) { if (metric()) v *= KG; return v < 10 ? String(Math.round(v * 10) / 10) : String(Math.round(v)); }
 
   document.querySelectorAll(".chart").forEach(function (fig) {
     var C = JSON.parse(fig.getAttribute("data-chart")), b = C.box;
@@ -26,9 +29,9 @@
       hover.removeAttribute("hidden"); tip.hidden = false;
       tip.textContent = "";
       var strong = document.createElement("b");
-      strong.textContent = fmt(C.lo * f) + " to " + fmt(C.hi * f) + " lb";
+      strong.textContent = fmt(C.lo * f) + " to " + fmt(C.hi * f) + unit();
       tip.appendChild(strong);
-      tip.appendChild(document.createTextNode(a + " months, middle " + fmt(mid) + " lb"));
+      tip.appendChild(document.createTextNode(a + " months, middle " + fmt(mid) + unit()));
       var left = x(a) * k + 24;
       if (left + tip.offsetWidth > fig.clientWidth) left = x(a) * k - tip.offsetWidth - 4;
       tip.style.left = Math.max(4, left) + "px";
