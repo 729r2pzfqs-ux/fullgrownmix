@@ -14,10 +14,14 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      before: ${{ steps.build.outputs.before }}
+      after: ${{ steps.build.outputs.after }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install pyyaml
       - name: Fetch and rebuild
+        id: build
         run: |
           if grep -q 'environ.get("API_URL", "")' generate.py; then echo "Form is not live yet"; exit 0; fi
           python3 scripts/pull_dogs.py
@@ -28,3 +32,18 @@ jobs:
           git add data/dogs.json docs
           git commit -m "Update dogs from owners"
           git push
+          echo "before=$(git rev-parse HEAD~1)" >> "$GITHUB_OUTPUT"
+          echo "after=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # A push made with the workflow token does not start the IndexNow workflow,
+  # so call it here when new dogs changed the site.
+  indexnow:
+    needs: update
+    if: needs.update.outputs.after != ''
+    permissions:
+      contents: read
+      pages: read
+    uses: ./.github/workflows/indexnow.yml
+    with:
+      before: ${{ needs.update.outputs.before }}
+      after: ${{ needs.update.outputs.after }}
