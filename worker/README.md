@@ -1,9 +1,9 @@
 # Owner submissions
 
-One Cloudflare Worker with a D1 database (dogs, weights) and an R2 bucket (photos).
+One Cloudflare Worker with a D1 database (dogs, weights) and a KV namespace (photos). The free plan holds 1 GB of photos.
 
 1. `npx wrangler d1 create fullgrownmix`, and put the id into `wrangler.toml`
-2. `npx wrangler r2 bucket create fullgrownmix-photos`
+2. `npx wrangler kv namespace create PHOTOS`, and put the id into `wrangler.toml`
 3. `npx wrangler d1 execute fullgrownmix --remote --file schema.sql`
 4. Create a Turnstile widget for fullgrownmix.com
 5. `npx wrangler secret put` for `ADMIN_PASSWORD`, `TURNSTILE_SECRET` and `SALT` (long random text)

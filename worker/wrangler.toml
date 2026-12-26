@@ -14,9 +14,9 @@ binding = "DB"
 database_name = "fullgrownmix"
 database_id = "SET_AFTER_CREATING"
 
-[[r2_buckets]]
+[[kv_namespaces]]
 binding = "PHOTOS"
-bucket_name = "fullgrownmix-photos"
+id = "SET_AFTER_CREATING"
 
 [triggers]
 crons = ["17 2 * * *"]

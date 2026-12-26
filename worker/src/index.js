@@ -111,7 +111,7 @@ async function addDog(req, env) {
   await limit(env, ip);
 
   const id = random(8), key = random(16);
-  if (photo) await env.PHOTOS.put(`${id}.jpg`, photo, { httpMetadata: { contentType: "image/jpeg" } });
+  if (photo) await env.PHOTOS.put(`${id}.jpg`, photo);
   await env.DB.batch([
     env.DB.prepare("INSERT INTO dogs (id, key_hash, mix, generation, sex, name, photo, created) VALUES (?,?,?,?,?,?,?,?)")
       .bind(id, await sha(key), dog.mix, dog.generation, dog.sex, dog.name, photo ? 1 : 0, today()),
@@ -149,9 +149,9 @@ async function dogs(env, status) {
 
 async function photo(env, id, status) {
   const row = await env.DB.prepare("SELECT status FROM dogs WHERE id = ? AND photo = 1").bind(id).first();
-  const obj = row && (!status || row.status === status) && await env.PHOTOS.get(`${id}.jpg`);
+  const obj = row && (!status || row.status === status) && await env.PHOTOS.get(`${id}.jpg`, "stream");
   if (!obj) return new Response("Not found", { status: 404 });
-  return new Response(obj.body, { headers: {
+  return new Response(obj, { headers: {
     "content-type": "image/jpeg", "x-content-type-options": "nosniff",
     "cache-control": status ? "public, max-age=3600" : "private, no-store" } });
 }
