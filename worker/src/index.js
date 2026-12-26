@@ -8,8 +8,12 @@
 
    Secrets: ADMIN_PASSWORD, TURNSTILE_SECRET, SALT. */
 
-const MIXES = ["cavapoo", "bernedoodle", "maltipoo", "cockapoo", "mini-goldendoodle", "aussiedoodle",
-  "pomsky", "chiweenie", "sheepadoodle", "german-shepherd-husky-mix"];
+const MIXES = [
+  "cavapoo", "bernedoodle", "maltipoo", "cockapoo", "mini-goldendoodle",
+  "aussiedoodle", "pomsky", "chiweenie", "sheepadoodle", "german-shepherd-husky-mix",
+  "goldendoodle", "labradoodle", "morkie", "shorkie", "shih-poo",
+  "yorkipoo", "pomchi", "schnoodle", "puggle", "cavachon",
+  "shichon", "whoodle", "pomapoo", "havapoo", "german-shepherd-lab-mix"];
 const GENERATIONS = ["", "F1", "F1B", "F1BB", "F2", "F2B", "Multigen"];
 const MAX_PHOTO = 3 * 1024 * 1024;
 const MAX_WEIGHTS = 20;

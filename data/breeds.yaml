@@ -44,3 +44,6 @@ breeds:
   - {id: husky, name: Siberian Husky, f: [35, 50], m: [45, 60]}
   - {id: stbernard, name: Saint Bernard, f: [120, 140], m: [140, 180]}
   - {id: wheaten, name: Soft Coated Wheaten Terrier, f: [30, 35], m: [35, 40]}
+  - {id: stdschnauzer, name: Standard Schnauzer, f: [30, 45], m: [35, 50]}
+  - {id: giantschnauzer, name: Giant Schnauzer, f: [55, 80], m: [75, 95]}
+  - {id: yorkie, name: Yorkshire Terrier, f: [7, 7], m: [7, 7]}

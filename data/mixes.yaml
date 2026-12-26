@@ -258,3 +258,398 @@ mixes:
     ask: Ask for hip and elbow results on both parents and a DNA result for degenerative myelopathy on the Shepherd.
     sources:
       - [PetMD, "https://www.petmd.com/dog/breeds/gerberian-shepsky"]
+
+  - slug: goldendoodle
+    name: Goldendoodle
+    plural: Goldendoodles
+    aka: [Standard Goldendoodle, Golden Retriever Poodle mix]
+    desc: "A full grown standard Goldendoodle weighs 40 to 70 pounds and stands 20 to 24 inches tall. See the weight chart by age and estimate your puppy."
+    parents: [golden, poodlestd]
+    pair: "Golden Retriever × Standard Poodle"
+    sizes:
+      - {label: Standard Goldendoodle, lb: [40, 70], inches: "20 to 24 in"}
+    life: "10 to 15 years"
+    size_text: >-
+      This page is about the standard size, with a Standard Poodle parent. We use Chewy's range of 40 to 70 pounds.
+      PetMD goes higher, from 50 to 90, so a big male above 70 pounds is not unusual. A Golden Retriever weighs 55 to
+      75 pounds and a Standard Poodle 40 to 70. The parents are close in size, which makes a first generation
+      litter fairly even.
+    related: {slug: mini-goldendoodle, text: "Is one of the parents a Miniature Poodle? See the Mini Goldendoodle size chart"}
+    coat: >-
+      Wavy or curly with little shedding. Comb down to the skin several times a week, keep the hair out of the eyes
+      and plan a groomer every four to eight weeks.
+    temper: >-
+      Patient, friendly and easy to train, and usually good with children and other pets. Plan on 30 to 60 minutes of
+      exercise a day, and no more than eight hours alone.
+    health: [Hip dysplasia, "Bloat, mainly in standard-size dogs", "Subvalvular aortic stenosis, a heart defect", "Glaucoma, cataracts and progressive retinal atrophy", "Cancer, linked to the Golden Retriever side"]
+    ask: Ask for hip, heart and eye results on both parents, and ask how old the Golden grandparents lived to be.
+    sources:
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/goldendoodle"]
+      - [PetMD, "https://www.petmd.com/dog/breeds/goldendoodle"]
+
+  - slug: labradoodle
+    name: Labradoodle
+    plural: Labradoodles
+    aka: [Labrador Poodle mix, Mini Labradoodle]
+    desc: "Full grown Labradoodles weigh 50 to 75 pounds, medium ones 30 to 45 and minis 15 to 30. See the weight charts by age and estimate your puppy's size."
+    parents: [lab, poodlestd, poodlemini]
+    pair: "Labrador Retriever × Poodle"
+    sizes:
+      - {label: Standard Labradoodle, lb: [50, 75], inches: "up to 25 in"}
+      - {label: Medium Labradoodle, lb: [30, 45], inches: "not given by our source"}
+      - {label: Mini Labradoodle, lb: [15, 30], inches: "16 to 20 in"}
+    life: "12 to 15 years"
+    size_text: >-
+      Guides do not agree on this mix. For minis, Vetstreet gives 15 to 30 pounds and PetMD about 30, but Chewy says 40
+      to 50. For standards, Vetstreet allows more than 100 pounds. Ask what the breeder means by "mini" or "medium"
+      and what the parents weigh. A Labrador crossed directly with a Miniature Poodle has one parent several times
+      heavier than the other, so those litters can be uneven.
+    coat: >-
+      Long and often curly, usually low shedding, though coat types vary. Brush at least twice a week, daily if
+      the coat is curly, and see a groomer every two to three months. Dry the ears after swimming.
+    temper: >-
+      Playful, loyal and full of energy. Needs at least an hour of activity a day and dislikes being left alone for
+      long.
+    health: [Hip and elbow dysplasia, "Progressive retinal atrophy, cataracts and glaucoma", "Heart disease, including dilated cardiomyopathy", "Sebaceous adenitis, a skin condition", Ear infections, Bloat]
+    ask: Ask for hip, elbow and eye results on both parents, whatever the size on the label.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/labradoodle"]
+      - [Vetstreet, "https://www.vetstreet.com/dogs/labradoodle"]
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/labradoodle"]
+
+  - slug: morkie
+    name: Morkie
+    plural: Morkies
+    aka: [Maltese Yorkie mix, Yorkie Maltese mix]
+    desc: "A full grown Morkie weighs 4 to 8 pounds and stands 6 to 11 inches tall. See the Morkie weight chart by age and work out your puppy's adult weight."
+    parents: [maltese, yorkie]
+    pair: "Maltese × Yorkshire Terrier"
+    sizes:
+      - {label: Morkie, lb: [4, 8], inches: "6 to 11 in"}
+    life: "10 to 15 years"
+    size_text: >-
+      Both parents are toy breeds of about 7 pounds or less, so there is little room for surprises. PetMD puts most
+      Morkies at about 7 pounds or less, and Chewy says some come close to 10. At this size half a pound is a lot,
+      so weigh the puppy on a kitchen or baby scale.
+    coat: >-
+      Long, silky and low shedding, and it tangles easily. Brush every day and trim around the eyes, or ask for a
+      short cut that is easier to live with.
+    temper: >-
+      Affectionate and confident, with a will of its own. Morkies may bark a lot and get anxious when left alone for
+      hours. A short walk and some play each day is enough.
+    health: [Dental disease, Luxating patella (loose kneecap), Collapsing trachea, "Liver shunt, a blood vessel defect", "Patent ductus arteriosus, a heart defect", Low blood sugar in young puppies]
+    ask: Use a harness instead of a collar to protect the windpipe, and ask your vet how often a tiny puppy should eat.
+    sources:
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/morkie"]
+      - [PetMD, "https://www.petmd.com/dog/breeds/morkie"]
+
+  - slug: shorkie
+    name: Shorkie
+    plural: Shorkies
+    aka: [Shih Tzu Yorkie mix, Yorkie Shih Tzu mix]
+    desc: "A full grown Shorkie weighs 7 to 16 pounds and stands 7 to 10 inches tall. See the weight chart by age and find out how big your Shorkie will get."
+    parents: [shihtzu, yorkie]
+    pair: "Shih Tzu × Yorkshire Terrier"
+    sizes:
+      - {label: Shorkie, lb: [7, 16], inches: "7 to 10 in"}
+    life: "10 to 18 years"
+    size_text: >-
+      The Shih Tzu parent sets the upper end. A Shih Tzu weighs 9 to 16 pounds and a Yorkie about 7, so a Shorkie at
+      16 pounds has taken its size almost entirely from the Shih Tzu side. Most first generation puppies
+      should land between the two parents.
+    coat: >-
+      Long and silky like human hair, with little shedding. It needs a daily brush and a bath about once a month.
+      Tie back or trim the hair over the eyes.
+    temper: >-
+      Social, loving and usually friendly with everyone once socialized. Around 20 to 30 minutes of exercise a day
+      is plenty.
+    health: [Luxating patella (loose kneecap), Dental disease, "Liver shunt, a blood vessel defect", Collapsing trachea, "Cataracts, dry eye and progressive retinal atrophy"]
+    ask: Supervise small children and big dogs around a Shorkie, because a fall or rough play can injure a dog this light.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/shorkie"]
+
+  - slug: shih-poo
+    name: Shih-Poo
+    plural: Shih-Poos
+    aka: [Shihpoo, Shih Tzu Poodle mix]
+    desc: "A full grown Shih-Poo weighs 8 to 18 pounds and stands around 10 inches tall. See the weight chart by age and estimate your own puppy's adult size."
+    parents: [shihtzu, poodletoy, poodlemini]
+    pair: "Shih Tzu × Poodle"
+    sizes:
+      - {label: Shih-Poo, lb: [8, 18], inches: "around 10 in"}
+    life: "10 to 18 years"
+    size_text: >-
+      Most Shih-Poos have a Toy Poodle parent of 4 to 6 pounds, while the Shih Tzu parent weighs 9 to 16. Those
+      puppies tend towards the lower half of the range. A Miniature Poodle parent of 10 to 15 pounds moves the whole
+      litter up, so ask which Poodle was used.
+    coat: >-
+      Straight to curly and low shedding. Brush daily and visit a groomer every one to two months. A short cut saves
+      a lot of brushing. Do not bathe too often, because the skin dries out.
+    temper: >-
+      Smart, friendly and confident, and now and then stubborn. About 30 minutes of walks and play a day covers it.
+    health: [Luxating patella (loose kneecap), Dental disease, "Cataracts, dry eye and progressive retinal atrophy", Legg-Calvé-Perthes disease of the hip, "Von Willebrand disease, a bleeding disorder", Hip dysplasia]
+    ask: Ask for eye results on both parents, and tell your vet about the bleeding disorder risk before any surgery.
+    sources:
+      - [Dogster, "https://www.dogster.com/dog-breeds/shih-poo/"]
+      - [PetMD, "https://www.petmd.com/dog/breeds/shih-poo"]
+
+  - slug: yorkipoo
+    name: Yorkipoo
+    plural: Yorkipoos
+    aka: [Yorkiepoo, Yorkie Poodle mix]
+    desc: "A full grown Yorkipoo weighs 4 to 15 pounds and stands 7 to 15 inches tall. See the weight chart by age and check how big your own puppy will get."
+    parents: [yorkie, poodletoy, poodlemini]
+    pair: "Yorkshire Terrier × Poodle"
+    sizes:
+      - {label: Yorkipoo, lb: [4, 15], inches: "7 to 15 in"}
+    life: "10 to 15 years"
+    size_text: >-
+      A range of 4 to 15 pounds is wide for such a small dog, and the Poodle explains it. A Yorkie weighs about 7
+      pounds. With a Toy Poodle of 4 to 6 pounds the puppy stays tiny. With a Miniature Poodle of 10 to 15 pounds it
+      can end up twice as heavy.
+    coat: >-
+      Wavy or curly, sometimes straight, and low shedding. It mats quickly, so brush daily and book a bath and trim
+      every four to six weeks.
+    temper: >-
+      Spunky, bright and vocal. Bonds closely with its people and may bark at strangers until it warms up. Needs 30
+      to 60 minutes of activity a day, and part of that can be indoors.
+    health: [Dental disease, Luxating patella (loose kneecap), Collapsing trachea, Hypothyroidism, "Diabetes and Cushing's disease", "Cataracts and progressive retinal atrophy"]
+    ask: Start tooth brushing early and walk the dog in a harness, not a collar.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/yorkiepoo"]
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/yorkiepoo"]
+
+  - slug: pomchi
+    name: Pomchi
+    plural: Pomchis
+    aka: [Pomeranian Chihuahua mix, Chihuahua Pomeranian mix]
+    desc: "A full grown Pomchi weighs just 3 to 7 pounds and stands 6 to 9 inches tall. See the weight chart by age and estimate your puppy's adult weight."
+    parents: [pomeranian, chihuahua]
+    pair: "Pomeranian × Chihuahua"
+    sizes:
+      - {label: Pomchi, lb: [3, 7], inches: "6 to 9 in"}
+    life: "12 to 16 years"
+    size_text: >-
+      This is one of the most predictable mixes we cover. A Pomeranian weighs 3 to 7 pounds and a Chihuahua up to 6,
+      so both sides pull the same way. A Pomchi well above 7 pounds is either overweight or has another breed in the
+      family. A vet can tell you which by feeling the ribs.
+    coat: >-
+      Anything from short like a Chihuahua to fluffy like a Pomeranian. Brush several times a week, and more often if
+      the coat is long.
+    temper: >-
+      Spirited and devoted at home, wary of strangers and quick to announce visitors. Indoor games and short walks
+      are enough exercise.
+    health: [Dental disease, Luxating patella (loose kneecap), Collapsing trachea, "Patent ductus arteriosus, a heart defect", Low blood sugar in young puppies]
+    ask: Ask the vet to listen to the heart at the first visit, and feed a young puppy small meals often.
+    sources:
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/pomchi"]
+      - [PetMD, "https://www.petmd.com/dog/breeds/pomchi"]
+
+  - slug: schnoodle
+    name: Schnoodle
+    plural: Schnoodles
+    aka: [Schnauzer Poodle mix, Mini Schnoodle, Giant Schnoodle]
+    desc: "Mini Schnoodles weigh 10 to 20 pounds full grown, standards 30 to 50 and giants 50 to 80. See a weight chart by age for each and size up your puppy."
+    parents: [minschnauzer, stdschnauzer, giantschnauzer, poodletoy, poodlemini, poodlestd]
+    pair: "Schnauzer × Poodle"
+    sizes:
+      - {label: Mini Schnoodle, lb: [10, 20], inches: "10 to 15 in"}
+      - {label: Standard Schnoodle, lb: [30, 50], inches: "18 to 20 in"}
+      - {label: Giant Schnoodle, lb: [50, 80], inches: "20 to 28 in"}
+    life: "10 to 16 years"
+    size_text: >-
+      Three Schnauzer sizes and three Poodle sizes make this the hardest mix to put a number on, and guides disagree.
+      For a standard, Chewy says about 25 pounds, Embrace 30 to 50 and PetMD 50 to 60. The most common pairing uses a
+      Miniature Schnauzer of 11 to 20 pounds. Ask which two sizes were crossed before you trust any label.
+    coat: >-
+      Wavy or curly, sometimes straighter. Brush a few times a week or daily, and book a groomer every four to six
+      weeks.
+    temper: >-
+      Clever, lively and level-headed, and good with children and other pets when socialized. Minis suit apartments,
+      while giants need more room.
+    health: [Luxating patella (loose kneecap), Hip and elbow dysplasia, "Pancreatitis, linked to the Schnauzer side", Diabetes, Epilepsy, "Bloat, mainly in giants"]
+    ask: Go easy on fatty treats, since pancreatitis runs in Miniature Schnauzers.
+    sources:
+      - [Great Pet Care, "https://www.greatpetcare.com/dog-breeds/schnoodle/"]
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/schnoodle"]
+      - [Embrace Pet Insurance, "https://www.embracepetinsurance.com/dog-breeds/schnoodle"]
+      - [PetMD, "https://www.petmd.com/dog/breeds/schnoodle"]
+
+  - slug: puggle
+    name: Puggle
+    plural: Puggles
+    aka: [Pug Beagle mix, Beagle Pug mix]
+    desc: "A full grown Puggle weighs 14 to 30 pounds and stands 10 to 15 inches tall. See the Puggle weight chart by age and estimate your puppy's adult size."
+    parents: [pug, beagle]
+    pair: "Pug × Beagle"
+    sizes:
+      - {label: Puggle, lb: [14, 30], inches: "10 to 15 in"}
+    life: "10 to 15 years"
+    size_text: >-
+      A Pug weighs 14 to 18 pounds and a Beagle 20 to 30, and the published range for Puggles simply runs from the
+      smallest Pug to the largest Beagle. A first generation puppy most often falls somewhere in the middle. Both
+      parents love food, so check that a heavy Puggle is big and not just round.
+    coat: >-
+      Short and easy, but it sheds more than you would expect from a small dog. Brush weekly. Clean and dry any face
+      wrinkles every day.
+    temper: >-
+      Outgoing, playful and good with people and dogs, with a Beagle's habit of following its nose. Use a leash or a
+      fence.
+    health: ["Breathing problems, from the short Pug face", Hip dysplasia, Luxating patella (loose kneecap), Intervertebral disc disease, "Cherry eye and other eye problems", "Necrotizing meningoencephalitis, a rare brain disease"]
+    ask: Choose a puppy with a longer muzzle and open nostrils, and avoid hard exercise in hot weather.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/puggle"]
+      - [Chewy, "https://www.chewy.com/education/dog-breeds/puggle"]
+
+  - slug: cavachon
+    name: Cavachon
+    plural: Cavachons
+    aka: [Cavalier Bichon mix, Bichon Cavalier mix]
+    desc: "A full grown Cavachon weighs 12 to 18 pounds and stands 10 to 13 inches tall. See the weight chart by age and estimate how big your puppy will be."
+    parents: [cavalier, bichon]
+    pair: "Cavalier King Charles Spaniel × Bichon Frise"
+    sizes:
+      - {label: Cavachon, lb: [12, 18], inches: "10 to 13 in"}
+    life: "12 to 15 years"
+    size_text: >-
+      The parents are almost the same size: a Cavalier weighs 13 to 18 pounds and a Bichon 12 to 18. That
+      is why this range is so narrow. There are no real size classes in this mix, so be wary of anyone who charges extra for a "teacup" Cavachon.
+    coat: >-
+      Soft, fluffy and wavy, with little shedding. Brush a few times a week and check for mats behind the ears and
+      under the legs.
+    temper: >-
+      Gentle, calm and eager to please, and good with children and other pets when socialized early. Around 30
+      minutes of exercise a day is enough.
+    health: ["Mitral valve disease, a heart condition", Luxating patella (loose kneecap), Hip dysplasia, Cataracts, Dental disease, Skin allergies, Obesity]
+    ask: Ask for heart screening results on the Cavalier parent, and have your vet listen for a murmur every year.
+    sources:
+      - [Embrace Pet Insurance, "https://www.embracepetinsurance.com/dog-breeds/cavachon-dog-what-is-a-cavachon"]
+
+  - slug: shichon
+    name: Shichon
+    plural: Shichons
+    aka: [Zuchon, Teddy Bear dog, Shih Tzu Bichon mix]
+    desc: "A full grown Shichon, also called a Zuchon or Teddy Bear dog, weighs 9 to 18 pounds. See the weight chart by age and estimate your puppy's size."
+    parents: [shihtzu, bichon]
+    pair: "Shih Tzu × Bichon Frise"
+    sizes:
+      - {label: Shichon, lb: [9, 18], inches: "9 to 12 in"}
+    life: "10 to 18 years"
+    size_text: >-
+      "Teddy Bear" is a nickname, and sellers also use it for other fluffy mixes. Check that the parents really are a
+      Shih Tzu, at 9 to 16 pounds, and a Bichon Frise, at 12 to 18. PetMD also gives 18 pounds as the maximum, so a
+      puppy heading far beyond that probably has something else in the family.
+    coat: >-
+      Soft, silky or curly, and low shedding. Brush daily and see a groomer every month or two. Shorter cuts keep the
+      teddy bear look with less work.
+    temper: >-
+      Friendly, playful and gentle. May bark at new people but warms up quickly, and does not like being left alone.
+    health: [Dental disease, Luxating patella (loose kneecap), "Cataracts, dry eye and corneal dystrophy", Hip dysplasia, Diabetes, Bladder stones]
+    ask: Ask for eye results on both parents, and call the vet if the dog strains or keeps asking to go out.
+    sources:
+      - [Embrace Pet Insurance, "https://www.embracepetinsurance.com/dog-breeds/zuchon-shih-tzu-bichon-mix-shichon"]
+      - [PetMD, "https://www.petmd.com/dog/breeds/shichon"]
+
+  - slug: whoodle
+    name: Whoodle
+    plural: Whoodles
+    aka: [Wheaten Terrier Poodle mix, Wheatendoodle]
+    desc: "A full grown Whoodle weighs 20 to 45 pounds and stands 12 to 20 inches tall. See the weight chart by age and find out where your puppy will land."
+    parents: [wheaten, poodlemini, poodlestd]
+    pair: "Soft Coated Wheaten Terrier × Poodle"
+    sizes:
+      - {label: Whoodle, lb: [20, 45], inches: "12 to 20 in"}
+    life: "12 to 15 years"
+    size_text: >-
+      Most Whoodles are medium-size dogs. The Wheaten parent weighs 30 to 40 pounds. A Miniature Poodle parent of 10
+      to 15 pounds takes the puppy towards 20, and a Standard Poodle of 40 to 70 takes it to 45 or beyond. Rover
+      lists dogs up to 60 pounds, so do not count on 45 as a hard limit.
+    coat: >-
+      Soft, curly and low shedding, but it mats fast. Brush and comb every day and visit a groomer every four to
+      eight weeks.
+    temper: >-
+      Bright, bouncy and affectionate. Larger Whoodles can be too enthusiastic for toddlers. Many like to chase, so
+      use a leash or a fence.
+    health: ["Protein-losing enteropathy and nephropathy, gut and kidney diseases from the Wheaten side", "Renal dysplasia, a kidney defect", Hip dysplasia, "Addison's disease", Epilepsy, "Von Willebrand disease, a bleeding disorder"]
+    ask: Ask about kidney and gut disease in the Wheaten family, and ask your vet about yearly urine and blood tests.
+    sources:
+      - [Dogster, "https://www.dogster.com/dog-breeds/whoodle/"]
+      - [PetMD, "https://www.petmd.com/dog/breeds/whoodle"]
+      - [Rover, "https://www.rover.com/blog/breeds/whoodle"]
+
+  - slug: pomapoo
+    name: Pomapoo
+    plural: Pomapoos
+    aka: [Pomeranian Poodle mix, Pomeroodle]
+    desc: "A full grown Pomapoo weighs 5 to 15 pounds and stands 8 to 10 inches tall. See the weight chart by age and work out your puppy's likely adult size."
+    parents: [pomeranian, poodletoy, poodlemini]
+    pair: "Pomeranian × Poodle"
+    sizes:
+      - {label: Pomapoo, lb: [5, 15], inches: "8 to 10 in"}
+    life: "12 to 15 years"
+    size_text: >-
+      A Pomeranian weighs 3 to 7 pounds and a Toy Poodle 4 to 6, so a puppy from those two should stay near the
+      bottom of the range. Dogs of 10 pounds and more usually point to a Miniature Poodle parent. MetLife also notes
+      that a taller Poodle gives a bigger Pomapoo, up to about 12 inches.
+    coat: >-
+      From straight and fluffy to curly, depending on the parent it takes after. Brush every day or two, wipe under
+      the eyes and plan a groomer every four to six weeks.
+    temper: >-
+      Loyal, outgoing and quick to learn, and often yappy. A 30-minute walk and some play each day is enough.
+    health: [Dental disease, Luxating patella (loose kneecap), Cataracts, Epilepsy, Obesity]
+    ask: Ask the vet to check the kneecaps at every yearly visit, and weigh the dog monthly.
+    sources:
+      - [Vetstreet, "https://www.vetstreet.com/dogs/pomapoo"]
+      - [MetLife Pet Insurance, "https://www.metlifepetinsurance.com/blog/breed-spotlights/pomapoo"]
+
+  - slug: havapoo
+    name: Havapoo
+    plural: Havapoos
+    aka: [Havanese Poodle mix, Poovanese]
+    desc: "Most full grown Havapoos weigh 7 to 15 pounds and stand 8 to 15 inches tall. See the weight chart by age and estimate your own puppy's adult size."
+    parents: [havanese, poodletoy, poodlemini]
+    pair: "Havanese × Poodle"
+    sizes:
+      - {label: Havapoo, lb: [7, 15], inches: "8 to 15 in"}
+    life: "14 to 16 years"
+    size_text: >-
+      PetMD says a grown Havapoo should not weigh more than 15 pounds. Dogster gives 7 to 30, which only makes sense
+      if larger Poodles are included. With a Havanese parent and a Toy or Miniature Poodle parent, neither side is
+      over 15 pounds, so we use 7 to 15.
+    coat: >-
+      Long, soft and barely shedding. It needs brushing every day and regular visits to a groomer. A shorter cut makes
+      life easier.
+    temper: >-
+      Friendly, clever and very attached to its family, so long days alone do not suit it. Moderate daily exercise is
+      enough.
+    health: [Luxating patella (loose kneecap), Progressive retinal atrophy, Legg-Calvé-Perthes disease of the hip, Dental disease, Ear infections, "Addison's and Cushing's disease"]
+    ask: Ask for kneecap and eye results on both parents. Limping in a young dog is a reason to have the hips checked.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/havapoo"]
+      - [Dogster, "https://www.dogster.com/dog-breeds/havapoo/"]
+
+  - slug: german-shepherd-lab-mix
+    name: German Shepherd Lab Mix
+    short: Shepherd Lab mix
+    plural: German Shepherd Lab mixes
+    aka: [Sheprador, German Sheprador, Labrashepherd]
+    desc: "A full grown German Shepherd Lab mix (Sheprador) weighs 50 to 90 pounds. See the weight chart by age and estimate how big your own puppy will get."
+    parents: [gsd, lab]
+    pair: "German Shepherd × Labrador Retriever"
+    sizes:
+      - {label: Sheprador, lb: [50, 90], inches: "20 to 27 in"}
+    life: "10 to 12 years"
+    size_text: >-
+      Both parents are large, and males of both breeds are clearly heavier than females, so sex matters more here than
+      in small mixes. Dogster gives 75 to 85 pounds for females and 85 to 95 for males, which is on the high side of
+      what the parent weights below suggest. Look at the weight of the parent of the same sex as your puppy.
+    coat: >-
+      A dense double coat that sheds heavily. Brush two or three times a week, and dry the ears after swimming.
+    temper: >-
+      Loyal, bright and very energetic. A bored Sheprador barks and chews, so mix long walks with fetch, scent games
+      and training.
+    health: [Hip and elbow dysplasia, "Bloat and gastric torsion", "Degenerative myelopathy, a spinal cord disease", Exercise-induced collapse, "Progressive retinal atrophy and pannus, both eye diseases", "Tricuspid valve dysplasia, a heart defect"]
+    ask: Ask for hip and elbow results on both parents. Keep a growing puppy lean, because extra weight strains young joints.
+    sources:
+      - [PetMD, "https://www.petmd.com/dog/breeds/sheprador"]
+      - [Dogster, "https://www.dogster.com/dog-breeds/german-shepherd-lab-mix/"]

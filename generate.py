@@ -12,6 +12,7 @@ import datetime
 import html
 import json
 import os
+import math
 import re
 import shutil
 import statistics
@@ -68,7 +69,7 @@ def load(name):
     return yaml.safe_load((DATA / name).read_text(encoding="utf-8"))
 
 
-MIXES = load("mixes.yaml")["mixes"]
+MIXES = sorted(load("mixes.yaml")["mixes"], key=lambda m: m["name"])
 BREED_DATA = load("breeds.yaml")
 BREEDS = {b["id"]: b for b in BREED_DATA["breeds"]}
 for _b in BREEDS.values():
@@ -231,8 +232,14 @@ def header(path):
 """
 
 
+FOOTER_MIXES = ["bernedoodle", "cavapoo", "goldendoodle", "labradoodle", "maltipoo",
+                "aussiedoodle", "morkie", "pomsky", "schnoodle"]
+
+
 def footer():
-    links = [f'<li><a href="/{m["slug"]}/">{esc(m["name"])}</a></li>' for m in MIXES]
+    names = {m["slug"]: m["name"] for m in MIXES}
+    links = [f'<li><a href="/{s}/">{esc(names[s])}</a></li>' for s in FOOTER_MIXES]
+    links.append(f'<li><a href="/dog-mixes/">All {len(MIXES)} mixes</a></li>')
     tools = "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for u, t in NAV + [("/f1-vs-f1b/", "F1, F1B and F2 explained")])
     return f"""<footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
@@ -473,6 +480,8 @@ def build_mix(m):
     for pid in m["parents"]:
         b = BREEDS[pid]
         def cell(r):
+            if r[0] == r[1]:
+                return f"about {lbs(r[1])} lb"
             return f"up to {lbs(r[1])} lb" if b.get("max_only") else lb_range(r)
         prow += f'<tr><th>{esc(b["name"])}</th><td>{cell(b["f"])}</td><td>{cell(b["m"])}</td></tr>'
     s = main
@@ -487,7 +496,13 @@ def build_mix(m):
     ]
     fq, fld = faq_block(faq)
     aka = (f'<p class="aka">Also called: {esc(", ".join(m["aka"]))}. Parents: {esc(m["pair"])}.</p>')
-    others = "".join(f'<li><a href="/{o["slug"]}/">{esc(o["name"])}</a></li>' for o in MIXES if o is not m)
+    def mid(x):
+        return sum(charted(x)[0]["lb"])
+    near = sorted((o for o in MIXES if o is not m), key=lambda o: abs(math.log(mid(o) / mid(m))))[:8]
+    others = "".join(f'<li><a href="/{o["slug"]}/">{esc(o["name"])}</a></li>' for o in near)
+    others += f'<li><a href="/dog-mixes/">All {len(MIXES)} mixes</a></li>'
+    rel = m.get("related")
+    related = f'<p><a href="/{rel["slug"]}/">{esc(rel["text"])}</a>.</p>' if rel else ""
     poodle = any(p.startswith("poodle") for p in m["parents"])
     gen = ('<p>Labels such as F1 and F1B tell you how much Poodle is in the mix, not how big the dog gets. '
            '<a href="/f1-vs-f1b/">See what the generations mean</a>.</p>') if poodle else ""
@@ -499,7 +514,7 @@ def build_mix(m):
 {charts}
 <p class="note"><strong>These are estimates.</strong> The adult range comes from the sources below. The growth curve comes from vet records of purebred dogs of the same size, because no large study has followed {esc(plural)}. A healthy puppy can sit outside the shaded area.</p>
 {owner_block(m)}
-<h2>What decides how big a {esc(name)} gets</h2><div class="prose"><p>{esc(m["size_text"])}</p>{gen}</div>
+<h2>What decides how big a {esc(name)} gets</h2><div class="prose"><p>{esc(m["size_text"])}</p>{related}{gen}</div>
 <div class="table-scroll"><table><caption>Adult weight of the parent breeds</caption><thead><tr><th>Parent breed</th><th>Female</th><th>Male</th></tr></thead><tbody>{prow}</tbody></table></div>
 <p>Know both parents' breeds but not this mix? Try the <a href="/mix-size-estimator/">two-breed size estimator</a>.</p>
 <div class="two"><section><h2>Coat and grooming</h2><p>{esc(m["coat"])}</p></section>
@@ -507,7 +522,7 @@ def build_mix(m):
 <h2>Health problems to know about</h2><div class="prose"><ul>{"".join(f"<li>{esc(h)}</li>" for h in m["health"])}</ul><p>{esc(m["ask"])}</p></div>
 {fq}
 {sources(m["sources"])}
-<h2>Compare with other mixes</h2><ul class="inline-list">{others}</ul>
+<h2>Mixes of a similar size</h2><ul class="inline-list">{others}</ul>
 <p class="updated">Updated {UPDATED}</p>"""
     title = f"Full Grown {name}: Size & Weight Chart by Age"
     if len(title) > TITLE_MAX:
@@ -553,12 +568,12 @@ def build_hub():
             h = "not stated" if "not given" in s["inches"] else esc(s["inches"])
             rows += f'<tr><th><a href="/{m["slug"]}/">{esc(s["label"])}</a></th><td>{w}</td><td>{h}</td><td>{g}</td></tr>'
     body = f"""{c}<h1>Dog Mix Sizes Compared</h1>
-<p class="answer">The smallest popular mixes, such as the <strong>Chiweenie and Maltipoo, stay under about 20 pounds</strong>. Standard Bernedoodles and Sheepadoodles are the largest, at <strong>60 to 100 pounds</strong>.</p>
+<p class="answer">The smallest popular mixes, the <strong>Pomchi and Morkie, weigh about 3 to 8 pounds</strong> full grown. Standard Bernedoodles are the largest, at <strong>61 to 100 pounds</strong>.</p>
 <h2>Smallest to largest</h2><p>Typical adult weight on a scale from 0 to 100 pounds.</p>{range_chart()}
 <h2>Size table</h2><div class="table-scroll"><table><thead><tr><th>Mix</th><th>Adult weight</th><th>Height at shoulder</th><th>95% of adult weight at</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p>Sources for each size are listed on the page of the mix.</p>{mix_cards()}"""
     page("/dog-mixes/", "Dog Mix Size Chart: Doodles and More Compared",
-         "Compare the full grown size of popular dog mixes, from Chiweenies to Bernedoodles: adult weight, height and the age when each one stops growing.",
+         "Compare the full grown size of popular dog mixes, from Pomchis to Bernedoodles: adult weight, height and the age when each one stops growing.",
          body, [cld])
 
 
@@ -784,7 +799,14 @@ def build_redirects():
     alias = {"cavoodle": "cavapoo", "mini-bernedoodle": "bernedoodle", "miniature-goldendoodle": "mini-goldendoodle",
              "mini-aussiedoodle": "aussiedoodle", "mini-sheepadoodle": "sheepadoodle", "gerberian-shepsky": "german-shepherd-husky-mix",
              "husky-german-shepherd-mix": "german-shepherd-husky-mix", "chihuahua-dachshund-mix": "chiweenie",
-             "maltese-poodle-mix": "maltipoo", "pomeranian-husky-mix": "pomsky", "spoodle": "cockapoo"}
+             "maltese-poodle-mix": "maltipoo", "pomeranian-husky-mix": "pomsky", "spoodle": "cockapoo",
+             "standard-goldendoodle": "goldendoodle", "mini-labradoodle": "labradoodle", "medium-labradoodle": "labradoodle",
+             "maltese-yorkie-mix": "morkie", "shih-tzu-yorkie-mix": "shorkie", "shihpoo": "shih-poo",
+             "shih-tzu-poodle-mix": "shih-poo", "yorkiepoo": "yorkipoo", "yorkie-poo": "yorkipoo",
+             "pomeranian-chihuahua-mix": "pomchi", "mini-schnoodle": "schnoodle", "giant-schnoodle": "schnoodle",
+             "pug-beagle-mix": "puggle", "zuchon": "shichon", "teddy-bear-dog": "shichon",
+             "pomeranian-poodle-mix": "pomapoo", "havanese-poodle-mix": "havapoo", "sheprador": "german-shepherd-lab-mix",
+             "german-sheprador": "german-shepherd-lab-mix", "lab-german-shepherd-mix": "german-shepherd-lab-mix"}
     for a, slug in alias.items():
         u = f"{SITE}/{slug}/"
         PAGES[f"/{a}/"] = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{esc(a)} redirect</title>'
@@ -819,13 +841,31 @@ def check():
             errors.append(f"em dash on {path}")
     worker = (ROOT / "worker" / "src" / "index.js").read_text(encoding="utf-8")
     listed = re.findall(r'"([a-z-]+)"', re.search(r"const MIXES = \[(.*?)\]", worker, re.S).group(1))
-    if listed != [m["slug"] for m in MIXES]:
+    if sorted(listed) != sorted(m["slug"] for m in MIXES):
         errors.append("mix list in worker/src/index.js differs from data/mixes.yaml")
     if errors:
         sys.exit("QC failed:\n  " + "\n  ".join(sorted(set(errors))))
 
 
+def keep_dates():
+    """Pages whose content did not change keep their old "Updated" date and lastmod."""
+    stamp = re.compile(r"[Uu]pdated \w+ \d+, \d{4}")
+    old_map = OUT / "sitemap.xml"
+    dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>",
+                            old_map.read_text(encoding="utf-8"))) if old_map.exists() else {}
+    lastmod = {}
+    for path, doc in PAGES.items():
+        f = OUT / path.lstrip("/") / "index.html"
+        if path.endswith("/") and SITE + path in dates and f.exists():
+            old = f.read_text(encoding="utf-8")
+            if stamp.sub("", old) == stamp.sub("", doc):
+                PAGES[path] = old
+                lastmod[path] = dates[SITE + path]
+    return lastmod
+
+
 def write():
+    lastmod = keep_dates()
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(STATIC, OUT)
@@ -841,7 +881,7 @@ def write():
     urls = sorted(p for p in PAGES if p.endswith("/") and p not in NOINDEX)
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+        + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod.get(u, TODAY.isoformat())}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     return len(urls)
 

@@ -7,6 +7,14 @@ name: IndexNow
 on:
   push:
     branches: [main]
+  workflow_call:
+    inputs:
+      before:
+        type: string
+        required: true
+      after:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       all:
