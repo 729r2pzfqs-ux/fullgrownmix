@@ -12,11 +12,11 @@ API = "https://api.fullgrownmix.com"
 [[d1_databases]]
 binding = "DB"
 database_name = "fullgrownmix"
-database_id = "SET_AFTER_CREATING"
+database_id = "81244939-c0af-4982-8b67-fbd22292d50e"
 
 [[kv_namespaces]]
 binding = "PHOTOS"
-id = "SET_AFTER_CREATING"
+id = "3dc3441cc480478a8da20b158a932677"
 
 [triggers]
 crons = ["17 2 * * *"]
