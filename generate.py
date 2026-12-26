@@ -35,6 +35,7 @@ CSS_V = "1"
 
 # --- Services (empty = left out of the pages) ------------------------------
 API_URL = os.environ.get("API_URL", "")            # e.g. https://api.fullgrownmix.com
+EXPORT_URL = ""                                    # the same Worker on workers.dev, for the nightly build
 TURNSTILE_KEY = os.environ.get("TURNSTILE_KEY", "")  # public site key
 GA_ID = "G-53Z0E0TVDZ"
 AHREFS_KEY = "+vcXXTO2sVbLhFrTiunmBg"   # Ahrefs Web Analytics (cookieless)
@@ -816,6 +817,10 @@ def check():
                 errors.append(f"broken link {href} on {path}")
         if "\u2014" in doc:
             errors.append(f"em dash on {path}")
+    worker = (ROOT / "worker" / "src" / "index.js").read_text(encoding="utf-8")
+    listed = re.findall(r'"([a-z-]+)"', re.search(r"const MIXES = \[(.*?)\]", worker, re.S).group(1))
+    if listed != [m["slug"] for m in MIXES]:
+        errors.append("mix list in worker/src/index.js differs from data/mixes.yaml")
     if errors:
         sys.exit("QC failed:\n  " + "\n  ".join(sorted(set(errors))))
 
