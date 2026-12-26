@@ -36,8 +36,8 @@ CSS_V = "1"
 # --- Services (empty = left out of the pages) ------------------------------
 API_URL = os.environ.get("API_URL", "")            # e.g. https://api.fullgrownmix.com
 TURNSTILE_KEY = os.environ.get("TURNSTILE_KEY", "")  # public site key
-GA_ID = ""
-AHREFS_KEY = ""
+GA_ID = "G-53Z0E0TVDZ"
+AHREFS_KEY = "+vcXXTO2sVbLhFrTiunmBg"   # Ahrefs Web Analytics (cookieless)
 ADSENSE_PUB = ""
 CONSENT_DENIED_REGIONS = [
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
@@ -747,8 +747,8 @@ def build_static_pages():
         services.append("Google Analytics")
     if AHREFS_KEY:
         services.append("Ahrefs Web Analytics, which sets no cookies")
-    stats = (f"<p>We count visits with {' and '.join(services)}. Visitors in the European Economic Area, the United Kingdom and Switzerland "
-             "are asked for consent before any analytics or advertising cookie is set.</p>") if services else "<p>We do not use analytics or advertising cookies at the moment. If that changes, this page will say so first.</p>"
+    stats = (f"<p>We count visits with {' and '.join(services)}. In the European Economic Area, the United Kingdom and Switzerland, "
+             "Google Analytics runs without cookies unless you have given consent. Elsewhere it sets cookies to tell visits apart.</p>") if services else "<p>We do not use analytics or advertising cookies at the moment. If that changes, this page will say so first.</p>"
     ads = ('<p>Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this or other websites. '
            'You can turn off personalized ads in <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>.</p>') if ADSENSE_PUB else ""
     form = f"""<h2>Dogs you add</h2><p>If you use the form, we store what you enter: the mix, sex, generation, weights, the dog's first name and the photo. We publish them only after checking them. We do not ask for your name or email address.</p>
