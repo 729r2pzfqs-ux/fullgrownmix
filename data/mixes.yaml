@@ -1,5 +1,7 @@
 # One entry per breed pair. Every size, lifespan and health line comes from the
 # sources listed on the entry. "chart: false" = the source gives no lower limit.
+# In size_text, pounds without the unit word go in braces, like {10 to 15}, so the
+# lb/kg switch converts them. {half a pound|200 grams} gives both texts.
 mixes:
   - slug: cavapoo
     name: Cavapoo
@@ -40,7 +42,7 @@ mixes:
     life: "12 to 15 years (standard), 14 to 16 years (mini)"
     size_text: >-
       Standard Bernedoodles have a Standard Poodle parent, and minis have a Miniature Poodle parent. The gap between
-      the two parents of a mini is huge: a Bernese weighs 70 to 115 pounds and a Miniature Poodle 10 to 15. A
+      the two parents of a mini is huge: a Bernese weighs 70 to 115 pounds and a Miniature Poodle {10 to 15}. A
       litter can therefore be uneven, so leave some room for a "mini" that grows past 45 pounds when you choose a
       crate or a car.
     coat: >-
@@ -89,8 +91,8 @@ mixes:
     life: "12 to 15 years"
     size_text: >-
       The typical figure assumes a Miniature Poodle parent. A Toy Poodle parent usually gives a dog under 12 pounds,
-      and a Standard Poodle parent one well over 20. The Cocker side matters too: English Cockers weigh 26 to 34
-      pounds, a little more than American Cockers at 20 to 30.
+      and a Standard Poodle parent one well over {20}. The Cocker side matters too: English Cockers weigh 26 to 34
+      pounds, a little more than American Cockers at {20 to 30}.
     coat: >-
       Wavy or curly with very little shedding. Cream, white, red and chocolate are common, and black is not unusual.
       Plan a groomer every four to six weeks and check the floppy ears weekly, because they trap moisture.
@@ -112,8 +114,8 @@ mixes:
       - {label: Mini Goldendoodle, lb: [15, 35], inches: "12 to 20 in"}
     life: "10 to 15 years"
     size_text: >-
-      Sources disagree slightly: Chewy gives 15 to 35 pounds and Vetstreet 15 to 30. There is no kennel club standard
-      that settles it. A Golden Retriever weighs 55 to 75 pounds and a Miniature Poodle 10 to 15, so a first
+      Sources disagree slightly: Chewy gives 15 to 35 pounds and Vetstreet {15 to 30}. There is no kennel club standard
+      that settles it. A Golden Retriever weighs 55 to 75 pounds and a Miniature Poodle {10 to 15}, so a first
       generation puppy often lands near the top of the range or above it. The smallest minis usually have more
       Miniature Poodle in the pedigree.
     coat: >-
@@ -142,7 +144,7 @@ mixes:
     life: "10 to 15 years"
     size_text: >-
       A mini has a Miniature Poodle parent. Sources differ on where minis stop: PetMD says up to 30 pounds and Chewy
-      up to 40. If a small dog matters to you, look at the grown dogs from the same parents' earlier litters.
+      up to {40}. If a small dog matters to you, look at the grown dogs from the same parents' earlier litters.
       Australian Shepherds weigh 40 to 65 pounds, so size can come through strongly.
     coat: >-
       Anything from loose waves to tight curls, in colors from solid black to blue merle. Australian Shepherds shed,
@@ -169,7 +171,7 @@ mixes:
       - {label: Toy Pomsky, text: "up to 15 lb", inches: "under 10 in", chart: false}
     life: "12 to 15 years"
     size_text: >-
-      No other popular mix joins parents this far apart: a Pomeranian weighs 3 to 7 pounds and a Husky 35 to 60. The
+      No other popular mix joins parents this far apart: a Pomeranian weighs 3 to 7 pounds and a Husky {35 to 60}. The
       American Pomsky Kennel Club says most Husky and Pomeranian crosses weigh 16 to 24 pounds. Littermates can
       differ a lot, so a puppy's own weight is a better guide than the label it was sold under.
     coat: >-
@@ -196,7 +198,7 @@ mixes:
     size_text: >-
       With a Miniature Dachshund parent, which weighs up to 11 pounds, the puppy usually stays small. A Standard Dachshund weighs 16
       to 32 pounds and pushes the puppy towards the top of the range. The long back is part of the package either way,
-      so a pound or two of extra weight matters more here than in most small dogs.
+      so {a pound or two|half a kilo} of extra weight matters more here than in most small dogs.
     coat: >-
       Short and smooth, or a little longer with feathering on the ears, legs and tail. Brush short coats once or
       twice a week and longer coats most days.
@@ -246,8 +248,8 @@ mixes:
       - {label: Gerberian Shepsky, lb: [40, 60], inches: "not given by our source"}
     life: "10 to 14 years"
     size_text: >-
-      The parents are closer in size than in any doodle: a Husky weighs 35 to 60 pounds and a German Shepherd 50 to
-      90. That makes puppies more predictable. A male with a big Shepherd parent can still end up above 60 pounds.
+      The parents are closer in size than in any doodle: a Husky weighs 35 to 60 pounds and a German Shepherd {50 to
+      90}. That makes puppies more predictable. A male with a big Shepherd parent can still end up above 60 pounds.
     coat: >-
       A thick double coat that sheds all year and in clumps in spring and fall. There is no low shedding version of
       this mix.
@@ -271,8 +273,8 @@ mixes:
     life: "10 to 15 years"
     size_text: >-
       This page is about the standard size, with a Standard Poodle parent. We use Chewy's range of 40 to 70 pounds.
-      PetMD goes higher, from 50 to 90, so a big male above 70 pounds is not unusual. A Golden Retriever weighs 55 to
-      75 pounds and a Standard Poodle 40 to 70. The parents are close in size, which makes a first generation
+      PetMD goes higher, from {50 to 90}, so a big male above 70 pounds is not unusual. A Golden Retriever weighs 55 to
+      75 pounds and a Standard Poodle {40 to 70}. The parents are close in size, which makes a first generation
       litter fairly even.
     related: {slug: mini-goldendoodle, text: "Is one of the parents a Miniature Poodle? See the Mini Goldendoodle size chart"}
     coat: >-
@@ -300,8 +302,8 @@ mixes:
       - {label: Mini Labradoodle, lb: [15, 30], inches: "16 to 20 in"}
     life: "12 to 15 years"
     size_text: >-
-      Guides do not agree on this mix. For minis, Vetstreet gives 15 to 30 pounds and PetMD about 30, but Chewy says 40
-      to 50. For standards, Vetstreet allows more than 100 pounds. Ask what the breeder means by "mini" or "medium"
+      Guides do not agree on this mix. For minis, Vetstreet gives 15 to 30 pounds and PetMD about {30}, but Chewy says {40
+      to 50}. For standards, Vetstreet allows more than 100 pounds. Ask what the breeder means by "mini" or "medium"
       and what the parents weigh. A Labrador crossed directly with a Miniature Poodle has one parent several times
       heavier than the other, so those litters can be uneven.
     coat: >-
@@ -329,7 +331,7 @@ mixes:
     life: "10 to 15 years"
     size_text: >-
       Both parents are toy breeds of about 7 pounds or less, so there is little room for surprises. PetMD puts most
-      Morkies at about 7 pounds or less, and Chewy says some come close to 10. At this size half a pound is a lot,
+      Morkies at about 7 pounds or less, and Chewy says some come close to {10}. At this size {half a pound|200 grams} is a lot,
       so weigh the puppy on a kitchen or baby scale.
     coat: >-
       Long, silky and low shedding, and it tangles easily. Brush every day and trim around the eyes, or ask for a
@@ -354,7 +356,7 @@ mixes:
       - {label: Shorkie, lb: [7, 16], inches: "7 to 10 in"}
     life: "10 to 18 years"
     size_text: >-
-      The Shih Tzu parent sets the upper end. A Shih Tzu weighs 9 to 16 pounds and a Yorkie about 7, so a Shorkie at
+      The Shih Tzu parent sets the upper end. A Shih Tzu weighs 9 to 16 pounds and a Yorkie about {7}, so a Shorkie at
       16 pounds has taken its size almost entirely from the Shih Tzu side. Most first generation puppies
       should land between the two parents.
     coat: >-
@@ -379,7 +381,7 @@ mixes:
       - {label: Shih-Poo, lb: [8, 18], inches: "around 10 in"}
     life: "10 to 18 years"
     size_text: >-
-      Most Shih-Poos have a Toy Poodle parent of 4 to 6 pounds, while the Shih Tzu parent weighs 9 to 16. Those
+      Most Shih-Poos have a Toy Poodle parent of 4 to 6 pounds, while the Shih Tzu parent weighs {9 to 16}. Those
       puppies tend towards the lower half of the range. A Miniature Poodle parent of 10 to 15 pounds moves the whole
       litter up, so ask which Poodle was used.
     coat: >-
@@ -430,7 +432,7 @@ mixes:
       - {label: Pomchi, lb: [3, 7], inches: "6 to 9 in"}
     life: "12 to 16 years"
     size_text: >-
-      This is one of the most predictable mixes we cover. A Pomeranian weighs 3 to 7 pounds and a Chihuahua up to 6,
+      This is one of the most predictable mixes we cover. A Pomeranian weighs 3 to 7 pounds and a Chihuahua up to {6},
       so both sides pull the same way. A Pomchi well above 7 pounds is either overweight or has another breed in the
       family. A vet can tell you which by feeling the ribs.
     coat: >-
@@ -459,7 +461,7 @@ mixes:
     life: "10 to 16 years"
     size_text: >-
       Three Schnauzer sizes and three Poodle sizes make this the hardest mix to put a number on, and guides disagree.
-      For a standard, Chewy says about 25 pounds, Embrace 30 to 50 and PetMD 50 to 60. The most common pairing uses a
+      For a standard, Chewy says about 25 pounds, Embrace {30 to 50} and PetMD {50 to 60}. The most common pairing uses a
       Miniature Schnauzer of 11 to 20 pounds. Ask which two sizes were crossed before you trust any label.
     coat: >-
       Wavy or curly, sometimes straighter. Brush a few times a week or daily, and book a groomer every four to six
@@ -486,7 +488,7 @@ mixes:
       - {label: Puggle, lb: [14, 30], inches: "10 to 15 in"}
     life: "10 to 15 years"
     size_text: >-
-      A Pug weighs 14 to 18 pounds and a Beagle 20 to 30, and the published range for Puggles simply runs from the
+      A Pug weighs 14 to 18 pounds and a Beagle {20 to 30}, and the published range for Puggles simply runs from the
       smallest Pug to the largest Beagle. A first generation puppy most often falls somewhere in the middle. Both
       parents love food, so check that a heavy Puggle is big and not just round.
     coat: >-
@@ -512,7 +514,7 @@ mixes:
       - {label: Cavachon, lb: [12, 18], inches: "10 to 13 in"}
     life: "12 to 15 years"
     size_text: >-
-      The parents are almost the same size: a Cavalier weighs 13 to 18 pounds and a Bichon 12 to 18. That
+      The parents are almost the same size: a Cavalier weighs 13 to 18 pounds and a Bichon {12 to 18}. That
       is why this range is so narrow. There are no real size classes in this mix, so be wary of anyone who charges extra for a "teacup" Cavachon.
     coat: >-
       Soft, fluffy and wavy, with little shedding. Brush a few times a week and check for mats behind the ears and
@@ -537,7 +539,7 @@ mixes:
     life: "10 to 18 years"
     size_text: >-
       "Teddy Bear" is a nickname, and sellers also use it for other fluffy mixes. Check that the parents really are a
-      Shih Tzu, at 9 to 16 pounds, and a Bichon Frise, at 12 to 18. PetMD also gives 18 pounds as the maximum, so a
+      Shih Tzu, at 9 to 16 pounds, and a Bichon Frise, at {12 to 18}. PetMD also gives 18 pounds as the maximum, so a
       puppy heading far beyond that probably has something else in the family.
     coat: >-
       Soft, silky or curly, and low shedding. Brush daily and see a groomer every month or two. Shorter cuts keep the
@@ -562,8 +564,8 @@ mixes:
     life: "12 to 15 years"
     size_text: >-
       Most Whoodles are medium-size dogs. The Wheaten parent weighs 30 to 40 pounds. A Miniature Poodle parent of 10
-      to 15 pounds takes the puppy towards 20, and a Standard Poodle of 40 to 70 takes it to 45 or beyond. Rover
-      lists dogs up to 60 pounds, so do not count on 45 as a hard limit.
+      to 15 pounds takes the puppy towards {20}, and a Standard Poodle of {40 to 70} takes it to {45} or beyond. Rover
+      lists dogs up to 60 pounds, so do not count on {45} as a hard limit.
     coat: >-
       Soft, curly and low shedding, but it mats fast. Brush and comb every day and visit a groomer every four to
       eight weeks.
@@ -588,7 +590,7 @@ mixes:
       - {label: Pomapoo, lb: [5, 15], inches: "8 to 10 in"}
     life: "12 to 15 years"
     size_text: >-
-      A Pomeranian weighs 3 to 7 pounds and a Toy Poodle 4 to 6, so a puppy from those two should stay near the
+      A Pomeranian weighs 3 to 7 pounds and a Toy Poodle {4 to 6}, so a puppy from those two should stay near the
       bottom of the range. Dogs of 10 pounds and more usually point to a Miniature Poodle parent. MetLife also notes
       that a taller Poodle gives a bigger Pomapoo, up to about 12 inches.
     coat: >-
@@ -613,9 +615,9 @@ mixes:
       - {label: Havapoo, lb: [7, 15], inches: "8 to 15 in"}
     life: "14 to 16 years"
     size_text: >-
-      PetMD says a grown Havapoo should not weigh more than 15 pounds. Dogster gives 7 to 30, which only makes sense
+      PetMD says a grown Havapoo should not weigh more than 15 pounds. Dogster gives {7 to 30}, which only makes sense
       if larger Poodles are included. With a Havanese parent and a Toy or Miniature Poodle parent, neither side is
-      over 15 pounds, so we use 7 to 15.
+      over 15 pounds, so we use {7 to 15}.
     coat: >-
       Long, soft and barely shedding. It needs brushing every day and regular visits to a groomer. A shorter cut makes
       life easier.
@@ -641,7 +643,7 @@ mixes:
     life: "10 to 12 years"
     size_text: >-
       Both parents are large, and males of both breeds are clearly heavier than females, so sex matters more here than
-      in small mixes. Dogster gives 75 to 85 pounds for females and 85 to 95 for males, which is on the high side of
+      in small mixes. Dogster gives 75 to 85 pounds for females and {85 to 95} for males, which is on the high side of
       what the parent weights below suggest. Look at the weight of the parent of the same sex as your puppy.
     coat: >-
       A dense double coat that sheds heavily. Brush two or three times a week, and dry the ears after swimming.

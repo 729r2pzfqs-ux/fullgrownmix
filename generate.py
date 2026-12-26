@@ -32,7 +32,7 @@ SITE = f"https://{DOMAIN}"
 NAME_A, NAME_B = "FullGrown", "Mix"        # logo, second part in accent color
 SITE_NAME = NAME_A + NAME_B
 EMAIL = f"info@{DOMAIN}"
-CSS_V = "1"
+CSS_V = "2"
 
 # --- Services (empty = left out of the pages) ------------------------------
 API_URL = os.environ.get("API_URL", "https://api.fullgrownmix.com")
@@ -84,7 +84,7 @@ DOGS = json.loads((DATA / "dogs.json").read_text(encoding="utf-8"))
 # --------------------------------------------------------------------------
 
 CLASSES = [  # number, upper limit in kg, label
-    (1, 6.5, "under 14 lb"), (2, 9, "14 to 20 lb"), (3, 15, "20 to 33 lb"),
+    (1, 6.5, "{under 14 lb|under 6.5 kg}"), (2, 9, "{14 to 20 lb|6.5 to 9 kg}"), (3, 15, "20 to 33 lb"),
     (4, 30, "33 to 66 lb"), (5, 40, "66 to 88 lb"), (6, 999, "over 88 lb")]
 
 
@@ -146,11 +146,58 @@ def lb_range(r):
 
 
 def kg_range(r):
-    return f"{kgs(r[0])} to {kgs(r[1])} kg"
+    return f"{{{kgs(r[0])} to {kgs(r[1])} kg|{lb_range(r)}}}"
 
 
 def charted(m):
     return [s for s in m["sizes"] if s.get("chart", True)]
+
+
+# --------------------------------------------------------------------------
+# Units: pages are written in pounds and inches. Every measure in the page body
+# becomes <span data-alt="metric text">, and units.js swaps the two texts.
+#   "40 to 70 lb", "8 pounds", "12 inches"   found automatically
+#   {10 to 15}                               pounds without the unit word
+#   {half a pound|200 grams}                 both texts given by hand
+# --------------------------------------------------------------------------
+
+NUM = r"\d+(?:\.\d+)?"
+MEASURE = re.compile(
+    r"\{([^{}|]+)\|([^{}|]+)\}"
+    rf"|\{{({NUM}(?: to {NUM})?)\}}"
+    rf"|\b({NUM}(?: to {NUM})?) (lb|pounds?|inches|in(?= tall|$))(?![a-z])")
+UNIT_WORDS = {"lb": "kg", "pounds": "kilos", "pound": "kilo", "inches": "cm", "in": "cm"}
+
+
+def convert(numbers, length=False):
+    return re.sub(NUM, lambda m: f"{float(m[0]) * 2.54:.0f}" if length else kgs(float(m[0])), numbers)
+
+
+def swap(m):
+    if m[1]:
+        us, alt = m[1], m[2]
+    elif m[3]:
+        us, alt = m[3], convert(m[3])
+    else:
+        us, alt = f"{m[4]} {m[5]}", f"{convert(m[4], m[5].startswith('in'))} {UNIT_WORDS[m[5]]}"
+    return f'<span data-alt="{alt}">{us}</span>'
+
+
+def with_units(doc):
+    """Marks measures in the text of an HTML fragment. Skips tags and SVG."""
+    out, skip = [], False
+    for part in re.split(r"(<[^>]+>)", doc):
+        if part.startswith("<"):
+            skip = part.startswith("<svg") or (skip and part != "</svg>")
+        elif not skip:
+            part = MEASURE.sub(swap, part)
+        out.append(part)
+    return "".join(out)
+
+
+def plain(text):
+    """The US text only, for structured data."""
+    return re.sub(r"\{([^{}|]+)(?:\|[^{}]+)?\}", r"\1", text)
 
 
 # --------------------------------------------------------------------------
@@ -228,7 +275,7 @@ def header(path):
         for u, t in NAV)
     return f"""<body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="site-header"><div class="wrap">{brand()}<nav class="nav" aria-label="Main">{links}</nav></div></header>
+<header class="site-header"><div class="wrap">{brand()}<div class="units" role="group" aria-label="Units"><button type="button" data-unit="lb" aria-pressed="true">lb</button><button type="button" data-unit="kg" aria-pressed="false">kg</button></div><nav class="nav" aria-label="Main">{links}</nav></div></header>
 """
 
 
@@ -274,16 +321,17 @@ def page(path, title, desc, body, ld=None, hero="", scripts=(), noindex=False):
     DESCS[path] = desc
     if noindex:
         NOINDEX.add(path)
-    js = "".join(f'<script src="/js/{s}?v={CSS_V}" defer></script>\n' for s in scripts)
+    js = f'<script src="/js/units.js?v={CSS_V}"></script>\n'
+    js += "".join(f'<script src="/js/{s}?v={CSS_V}" defer></script>\n' for s in scripts)
     PAGES[path] = (head(title, desc, path, ld, noindex) + header(path) + hero
-                   + f'<main id="main-content"><div class="wrap">\n{body}\n</div></main>\n'
+                   + f'<main id="main-content"><div class="wrap">\n{with_units(body)}\n</div></main>\n'
                    + footer() + js + "</body>\n</html>\n")
 
 
 def faq_block(faq):
     items = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in faq]}
     return f'<h2>Common questions</h2><div class="faq">{items}</div>', ld
 
 
@@ -316,12 +364,17 @@ def growth_chart(size, dogs=()):
     upper = " ".join(f"{x(a):.1f},{y(f * hi):.1f}" for a, f in pts)
     lower = " ".join(f"{x(a):.1f},{y(f * lo):.1f}" for a, f in reversed(pts))
     line = " ".join(f"{x(a):.1f},{y(f * mid):.1f}" for a, f in pts)
-    grid = ""
-    v = 0
-    while v <= ymax:
-        grid += (f'<line class="grid" x1="{left}" x2="{w - right}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>'
-                 f'<text class="tick" x="{left - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:g}</text>')
-        v += step
+
+    def scale(name, unit, step):
+        """Horizontal lines at round numbers; unit is the size of one unit in pounds."""
+        out, v = "", 0
+        while v * unit <= ymax * 1.001:
+            out += (f'<line class="grid" x1="{left}" x2="{w - right}" y1="{y(v * unit):.1f}" y2="{y(v * unit):.1f}"/>'
+                    f'<text class="tick" x="{left - 8}" y="{y(v * unit) + 4:.1f}" text-anchor="end">{v:g}</text>')
+            v += step
+        return f'<g class="scale-{name}">{out}</g>'
+
+    grid = scale("lb", 1, step) + scale("kg", 1 / KG, nice_top(ymax * KG)[1])
     xt = "".join(f'<text class="tick" x="{x(a):.1f}" y="{h - 20}" text-anchor="middle">{a}</text>'
                  for a in (2, 4, 6, 8, 10, 12, 15, 18, 24))
     dots = ""
@@ -332,7 +385,7 @@ def growth_chart(size, dogs=()):
                 if 2 <= a <= 24 and p["lb"] <= ymax:
                     dots += f'<circle class="owner-dot" cx="{x(a):.1f}" cy="{y(p["lb"]):.1f}" r="4"/>'
     end = "".join(
-        f'<text class="end{" strong" if s else ""}" x="{w - right + 8}" y="{y(val) + 4:.1f}">{lbs(val)} lb</text>'
+        f'<text class="end{" strong" if s else ""}" x="{w - right + 8}" y="{y(val) + 4:.1f}" data-alt="{kgs(val)} kg">{lbs(val)} lb</text>'
         for val, s in ((hi, 0), (mid, 1), (lo, 0)))
     cfg = esc(json.dumps({"lo": lo, "hi": hi, "ages": AGES, "f": GROWTH[cls], "ymax": ymax,
                           "box": [w, h, left, right, top, bot]}))
@@ -342,7 +395,7 @@ def growth_chart(size, dogs=()):
 <polygon class="band" points="{upper} {lower}"/><polyline class="mid" points="{line}"/>{dots}{end}
 <g class="hover" hidden><line class="cross" y1="{top}" y2="{h - bot}"/><circle r="5"/></g><g class="mine"></g></svg>
 <div class="tip" hidden></div>
-<figcaption>Weight in pounds. Shaded area: the full adult range of {lb_range(size["lb"])}. Line: a dog that ends up in the middle of it.{" Dots: weights sent in by owners." if dots else ""}</figcaption>
+<figcaption>Weight in {{pounds|kilos}}. Shaded area: the full adult range of {lb_range(size["lb"])}. Line: a dog that ends up in the middle of it.{" Dots: weights sent in by owners." if dots else ""}</figcaption>
 </figure>"""
 
 
@@ -361,7 +414,7 @@ def growth_table(size):
         rows += (f"<tr><th>{label}</th><td>{lbs(r[0])} to {lbs(r[1])} lb</td><td><strong>{lbs(mid * f)} lb</strong></td>"
                  f"<td>{kg_range(r)}</td><td>{f * 100:.0f}%</td></tr>")
     return (f'<div class="table-scroll"><table><caption>{esc(size["label"])} weight chart by age</caption>'
-            "<thead><tr><th>Age</th><th>Range</th><th>Middle</th><th>In kilos</th><th>Share of adult weight</th></tr></thead>"
+            "<thead><tr><th>Age</th><th>Range</th><th>Middle</th><th>{In kilos|In pounds}</th><th>Share of adult weight</th></tr></thead>"
             f"<tbody>{rows}</tbody></table></div>")
 
 
@@ -544,7 +597,7 @@ def build_home():
 <p>Full grown sizes, weight charts by age and a calculator for Doodles and other mixes.</p></div></div>"""
     body = f"""{calculator()}
 <h2>Full grown size by mix</h2>{mix_cards()}
-<h2>Smallest to largest</h2><p>Typical adult weight on a scale from 0 to 100 pounds.</p>{range_chart()}
+<h2>Smallest to largest</h2><p>Typical adult weight on a scale from {{0 to 100 pounds|0 to 45 kilos}}.</p>{range_chart()}
 <h2>Your mix is not here?</h2><p>Pick the two parent breeds in the <a href="/mix-size-estimator/">mix size estimator</a>. It covers {len(BREEDS) * (len(BREEDS) - 1) // 2} breed pairs.</p>
 <h2>Where the numbers come from</h2><div class="prose"><p>Most puppy weight charts do not say where their numbers come from. Ours start from five million weight records of healthy dogs in vet clinics, published as open data. We turned them into one simple figure: the share of its adult weight a dog has at each age. A puppy that will be a small dog is half grown at about {months(age_at(1, .5))} months. One that will be a very large dog needs almost {months(age_at(6, .5))}, and keeps growing long after that.</p>
 <p>The study covered purebred dogs only, so every chart for a mix is an estimate and says so. <a href="/methodology/">Read how the numbers are made</a>.</p></div>"""
@@ -569,7 +622,7 @@ def build_hub():
             rows += f'<tr><th><a href="/{m["slug"]}/">{esc(s["label"])}</a></th><td>{w}</td><td>{h}</td><td>{g}</td></tr>'
     body = f"""{c}<h1>Dog Mix Sizes Compared</h1>
 <p class="answer">The smallest popular mixes, the <strong>Pomchi and Morkie, weigh about 3 to 8 pounds</strong> full grown. Standard Bernedoodles are the largest, at <strong>61 to 100 pounds</strong>.</p>
-<h2>Smallest to largest</h2><p>Typical adult weight on a scale from 0 to 100 pounds.</p>{range_chart()}
+<h2>Smallest to largest</h2><p>Typical adult weight on a scale from {{0 to 100 pounds|0 to 45 kilos}}.</p>{range_chart()}
 <h2>Size table</h2><div class="table-scroll"><table><thead><tr><th>Mix</th><th>Adult weight</th><th>Height at shoulder</th><th>95% of adult weight at</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p>Sources for each size are listed on the page of the mix.</p>{mix_cards()}"""
     page("/dog-mixes/", "Dog Mix Size Chart: Doodles and More Compared",
@@ -645,7 +698,7 @@ def build_growing():
         ("At what age is a dog full grown?",
          f"Most dogs reach 95% of their adult weight between {months(min(age_at(n, .95) for n, _, _ in CLASSES))} and {months(max(age_at(n, .95) for n, _, _ in CLASSES))} months of age."),
         ("Do small dogs stop growing earlier than big dogs?",
-         f"They are ahead early on. A dog that will stay under 14 pounds is half grown at about {months(age_at(1, .5))} months, and one that will weigh over 88 pounds at about {months(age_at(6, .5))}. By the first birthday the gap has almost closed when you count weight."),
+         f"They are ahead early on. A dog that will stay under {{14 pounds|6.5 kilos}} is half grown at about {months(age_at(1, .5))} months, and one that will weigh over 88 pounds at about {months(age_at(6, .5))}. By the first birthday the gap has almost closed when you count weight."),
         ("Does my dog keep getting heavier after two years?",
          "It can, but after that the gain is usually fat or muscle, not growth. Ask your vet to check your dog's body condition once a year."),
     ])
@@ -653,7 +706,7 @@ def build_growing():
 <p class="answer">Most dogs have <strong>half of their adult weight at 4 to 5 months</strong> and <strong>more than 90% of it by their first birthday</strong>. The last few percent come slowly, during the second year.</p>
 <h2>Growth milestones by adult size</h2><div class="table-scroll"><table><thead><tr><th>Adult weight</th><th>Half grown</th><th>75%</th><th>90%</th><th>95%</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="prose"><p>The table shows the typical dog in vet records. Healthy puppies can be a month or two ahead or behind.</p>
-<h2>Why the big dogs look slower</h2><p>A large puppy gains far more pounds per week than a small one. It just has further to go. At 3 months a dog that will weigh over 88 pounds has about {frac(6, 3) * 100:.0f}% of its adult weight, while one that will stay under 14 pounds already has about {frac(1, 3) * 100:.0f}%.</p>
+<h2>Why the big dogs look slower</h2><p>A large puppy gains far more {{pounds|kilos}} per week than a small one. It just has further to go. At 3 months a dog that will weigh over 88 pounds has about {frac(6, 3) * 100:.0f}% of its adult weight, while one that will stay under {{14 pounds|6.5 kilos}} already has about {frac(1, 3) * 100:.0f}%.</p>
 <h2>What this means for your puppy</h2><ul><li><strong>Food:</strong> puppy food is made for growth. Ask your vet when to change to adult food, and whether a large breed puppy formula suits a dog that will pass 50 pounds.</li><li><strong>Crates and harnesses:</strong> buy for the size at 12 months, and use a divider until then.</li><li><strong>Spay and neuter timing:</strong> many vets link it to the expected adult size, so bring your estimate to the appointment.</li></ul>
 <p>Want a number for your own dog? Use the <a href="/puppy-weight-calculator/">puppy weight calculator</a> or open the chart for <a href="/dog-mixes/">your mix</a>.</p></div>
 {fq}{sources([], True)}"""
@@ -681,7 +734,7 @@ def build_generations():
 <p class="answer">An <strong>F1 is half Poodle</strong>, with two purebred parents. An <strong>F1B is about 75% Poodle</strong>, because an F1 dog was bred back to a Poodle. The label describes the family tree, not the size or quality of the puppy.</p>
 <h2>Generation chart</h2><div class="table-scroll"><table><thead><tr><th>Label</th><th>Parents</th><th>Poodle</th><th>Other breed</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="prose"><p>The percentages are simple arithmetic. From the second generation on they are averages, because each puppy gets its own random share. Breeders do not all use the later labels in the same way, so ask what the parents were.</p>
-<h2>What it means for size</h2><p>Take a Mini Bernedoodle. The Bernese parent weighs 70 to 115 pounds and the Miniature Poodle 10 to 15. An F1 sits somewhere between the two. An F1B has another Miniature Poodle parent, so on average it moves towards the Poodle. The two real clues are still the weights of both parents and your puppy's own weight at a known age.</p>
+<h2>What it means for size</h2><p>Take a Mini Bernedoodle. The Bernese parent weighs 70 to 115 pounds and the Miniature Poodle {{10 to 15}}. An F1 sits somewhere between the two. An F1B has another Miniature Poodle parent, so on average it moves towards the Poodle. The two real clues are still the weights of both parents and your puppy's own weight at a known age.</p>
 <h2>What it means for the coat</h2><p>F1B dogs often have curlier coats that shed less and mat more. Plan for more brushing, not less.</p>
 <p>See the sizes of <a href="/bernedoodle/">Bernedoodles</a>, <a href="/mini-goldendoodle/">Mini Goldendoodles</a>, <a href="/cavapoo/">Cavapoos</a> and <a href="/dog-mixes/">other mixes</a>.</p></div>
 {fq}{sources([("PetMD: Goldendoodle, on F1B coats and allergies", "https://www.petmd.com/dog/breeds/goldendoodle")], True)}"""
@@ -773,7 +826,7 @@ def build_static_pages():
     page("/privacy/", f"Privacy Policy | {SITE_NAME}",
          f"{SITE_NAME} privacy policy: no account is needed and the calculators run in your browser. What we store, what we do not store and how to contact us.",
          f"""{c}<h1>Privacy policy</h1><div class="prose"><p>Last updated {UPDATED}.</p>
-<p>You do not need an account. The calculators run in your browser, and the ages and weights you type into them are not sent to us.</p>
+<p>You do not need an account. The calculators run in your browser, and the ages and weights you type into them are not sent to us. If you switch between pounds and kilos, your browser remembers the choice. That is not sent to us either.</p>
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages behind Cloudflare. Both may log technical data such as your IP address when your browser requests a page.</p>
 <h2>Analytics and advertising</h2>{stats}{ads}{form}
 <h2>Your rights</h2><p>You may have the right to see, correct or delete personal data about you, and to complain to your local data protection authority. Write to {email_link()} with any request.</p></div>""", [cld])
@@ -791,7 +844,7 @@ def build_static_pages():
         head(f"Page not found | {SITE_NAME}", "Page not found.", "/404.html", noindex=True) + header("/404.html")
         + '<main id="main-content"><div class="wrap"><h1>Page not found</h1><p>Try the <a href="/dog-mixes/">list of mixes</a> '
           'or the <a href="/puppy-weight-calculator/">puppy weight calculator</a>.</p></div></main>\n'
-        + footer() + "</body>\n</html>\n")
+        + footer() + f'<script src="/js/units.js?v={CSS_V}"></script>\n</body>\n</html>\n')
 
 
 def build_redirects():
@@ -837,12 +890,19 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', doc):
             if href not in PAGES and not (STATIC / href.lstrip("/")).exists() and href != "/favicon.svg":
                 errors.append(f"broken link {href} on {path}")
+        if re.search(r"[{}]", re.sub(r"<script.*?</script>|<[^>]+>", "", doc, flags=re.S)):
+            errors.append(f"unit marker left in the text of {path}")
         if "\u2014" in doc:
             errors.append(f"em dash on {path}")
     worker = (ROOT / "worker" / "src" / "index.js").read_text(encoding="utf-8")
     listed = re.findall(r'"([a-z-]+)"', re.search(r"const MIXES = \[(.*?)\]", worker, re.S).group(1))
     if sorted(listed) != sorted(m["slug"] for m in MIXES):
         errors.append("mix list in worker/src/index.js differs from data/mixes.yaml")
+    for m in MIXES:   # a number the switch would miss would show pounds among kilos
+        for key in ("size_text", "coat", "temper", "ask"):
+            rest = re.sub(r"\d+[ -](?:to \d+ )?minutes?|F1B?", "", MEASURE.sub("", m[key]))
+            if re.search(r"\d", rest) or (key == "size_text" and re.search(r"\bpounds?\b", rest)):
+                errors.append(f'{m["slug"]} {key}: number without a unit, write {{10 to 15}} for pounds')
     if errors:
         sys.exit("QC failed:\n  " + "\n  ".join(sorted(set(errors))))
 
